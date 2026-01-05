@@ -1,8 +1,10 @@
 ﻿using Database.Repozitorijumi;
+using Database.BazaPodataka;
 using Domain.BazaPodataka;
 using Domain.Modeli;
 using Domain.Repozitorijumi;
 using Domain.Servisi;
+using Domain.Enumeracije;
 using Presentation.Authentifikacija;
 using Presentation.Meni;
 using Services.AutenftikacioniServisi;
@@ -14,34 +16,56 @@ namespace Loger_Bloger
         public static void Main()
         {
             // Baza podataka
-            IBazaPodataka bazaPodataka = null; // TODO: Initialize the database with appropriate implementation
+            IBazaPodataka bazaPodataka = new InMemoryBazaPodataka();
 
             // Repozitorijumi
             IKorisniciRepozitorijum korisniciRepozitorijum = new KorisniciRepozitorijum(bazaPodataka);
 
             // Servisi
-            IAutentifikacijaServis autentifikacijaServis = new AutentifikacioniServis(); // TODO: Pass necessary dependencies
+            IAutentifikacijaServis autentifikacijaServis = new AutentifikacioniServis(korisniciRepozitorijum); // TODO: Pass necessary dependencies
             // TODO: Add other necessary services
 
             // Ako nema nijednog korisnika u sistemu, dodati dva nova
             if (korisniciRepozitorijum.SviKorisnici().Count() == 0)
             {
-                // TODO: Add initial users to the system
+                korisniciRepozitorijum.DodajKorisnika(new Korisnik("menadzer", "123", "Menadzer Prodaje", TipKorisnika.MenadzerProdaje));
+                korisniciRepozitorijum.DodajKorisnika(new Korisnik("prodavac", "123", "Prodavac 1", TipKorisnika.Prodavac));
             }
 
             // Prezentacioni sloj
             AutentifikacioniMeni am = new AutentifikacioniMeni(autentifikacijaServis);
             Korisnik prijavljen = new Korisnik();
 
-            while (am.TryLogin(out prijavljen) == false)
+            while (true)
             {
-                Console.WriteLine("Pogrešno korisničko ime ili lozinka. Pokušajte ponovo.");
-            }
+                Console.Clear();
+                int izbor = am.IzborPocetnogMenija();
 
+                if (izbor == 0) return;
+
+                if (izbor == 1)
+                {
+                    while (!am.TryLogin(out prijavljen))
+                    {
+                        Console.WriteLine("Pogrešno korisničko ime ili lozinka. Pokušajte ponovo.");
+                    }
+                    break;
+                }
+                else if (izbor == 2)
+                {
+                    if (am.TryRegister(out var novi))
+                        Console.WriteLine("Registracija uspešna! Sada se prijavi.");
+                    else
+                        Console.WriteLine("Registracija neuspešna (možda je username zauzet).");
+
+                    Console.WriteLine("Enter za nastavak...");
+                    Console.ReadLine();
+                }
+            }
             Console.Clear();
             Console.WriteLine($"Uspešno ste prijavljeni kao: {prijavljen.ImePrezime} ({prijavljen.Uloga})");
 
-            OpcijeMeni meni = new OpcijeMeni(); // TODO: Pass necessary dependencies
+            var meni = new OpcijeMeni();
             meni.PrikaziMeni();
         }
     }
