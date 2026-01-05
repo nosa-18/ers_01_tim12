@@ -18,8 +18,14 @@ namespace Loger_Bloger
             // Baza podataka
             IBazaPodataka bazaPodataka = new InMemoryBazaPodataka();
 
+
             // Repozitorijumi
             IKorisniciRepozitorijum korisniciRepozitorijum = new KorisniciRepozitorijum(bazaPodataka);
+
+            IBiljkaRepozitorijum biljkaRepozitorijum = new BiljkaRepozitorijum(bazaPodataka);
+            IParfemRepozitorijum parfemRepozitorijum = new ParfemRepozitorijum(bazaPodataka);
+            IAmbalazaRepozitorijum ambalazaRepozitorijum = new AmbalazaRepozitorijum(bazaPodataka);
+            ISkladisteRepozitorijum skladisteRepozitorijum = new SkladisteRepozitorijum(bazaPodataka);
 
             // Servisi
             IAutentifikacijaServis autentifikacijaServis = new AutentifikacioniServis(korisniciRepozitorijum); // TODO: Pass necessary dependencies

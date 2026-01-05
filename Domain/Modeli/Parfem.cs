@@ -1,0 +1,39 @@
+﻿using Domain.Enumeracije;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Domain.Modeli
+{
+    public class Parfem
+    {
+        public int Id { get; set; } = 0;
+        public string Naziv { get; set; } = string.Empty;
+        public TipParfema Tip { get; set; }
+        public int NetoKolicinaMl { get; set; }
+        public string SerijskiBroj { get; set; } = string.Empty;
+        public int BiljkaId { get; set; }
+        public DateTime RokTrajanja { get; set; }
+
+
+        public Parfem() { }
+
+        public Parfem(int id, string naziv, TipParfema tip, int netoKolicinaMl, string serijskiBroj, int biljkaId, DateTime rokTrajanja)
+        {
+            Id = id;
+            Naziv = naziv;
+            Tip = tip;
+            NetoKolicinaMl = netoKolicinaMl;
+            SerijskiBroj = serijskiBroj;
+            BiljkaId = biljkaId;
+            RokTrajanja = rokTrajanja;
+        }
+
+        public static void Add(Parfem parfem)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}
