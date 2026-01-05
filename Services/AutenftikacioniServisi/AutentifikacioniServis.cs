@@ -1,6 +1,7 @@
-﻿using Domain.Modeli;
-using Domain.Servisi;
+﻿using Domain.Enumeracije;
+using Domain.Modeli;
 using Domain.Repozitorijumi;
+using Domain.Servisi;
 
 namespace Services.AutenftikacioniServisi
 {
@@ -9,26 +10,52 @@ namespace Services.AutenftikacioniServisi
         // TODO: Add necessary dependencies (e.g., user repository) via dependency injection
 
         private readonly IKorisniciRepozitorijum korisniciRepo;
+        private readonly ILoggerServis _logger;
 
-        public AutentifikacioniServis(IKorisniciRepozitorijum korisniciRepo1)
+        public AutentifikacioniServis(IKorisniciRepozitorijum korisniciRepo1, ILoggerServis logger)
         {
             korisniciRepo = korisniciRepo1;
+            _logger = logger;
         }
 
         public (bool, Korisnik) Prijava(string korisnickoIme, string lozinka)
         {
             // TODO: Implement login method
             if (string.IsNullOrWhiteSpace(korisnickoIme) || string.IsNullOrWhiteSpace(lozinka))
+            {
+                _logger.Log(
+                    TipEvidencije.WARNING,
+                    "Pokušaj prijave sa praznim korisničkim imenom ili lozinkom"
+                );
                 return (false, new Korisnik());
+            }
 
             var korisnik = korisniciRepo.PronadjiKorisnikaPoKorisnickomImenu(korisnickoIme);
 
             
             if (string.IsNullOrEmpty(korisnik.KorisnickoIme))
+            {
+                _logger.Log(
+                    TipEvidencije.ERROR,
+                    $"Neuspešna prijava – korisnik ne postoji: {korisnickoIme}"
+                );
                 return (false, new Korisnik());
+            }
 
             if (korisnik.Lozinka != lozinka)
+            {
+                _logger.Log(
+                    TipEvidencije.ERROR,
+                    $"Neuspešna prijava – pogrešna lozinka za korisnika: {korisnickoIme}"
+                );
                 return (false, new Korisnik());
+            }
+
+            _logger.Log(
+                TipEvidencije.INFO,
+                $"Uspešna prijava korisnika: {korisnickoIme}"
+            );
+
 
             return (true, korisnik);
         }
@@ -55,6 +82,5 @@ namespace Services.AutenftikacioniServisi
 
             return (true, dodat);
         }
-
     }
 }

@@ -1,12 +1,13 @@
-﻿using Database.Repozitorijumi;
-using Database.BazaPodataka;
+﻿using Database.BazaPodataka;
+using Database.Repozitorijumi;
 using Domain.BazaPodataka;
+using Domain.Enumeracije;
 using Domain.Modeli;
 using Domain.Repozitorijumi;
 using Domain.Servisi;
-using Domain.Enumeracije;
 using Presentation.Authentifikacija;
 using Presentation.Meni;
+using Services;
 using Services.AutenftikacioniServisi;
 
 namespace Loger_Bloger
@@ -21,6 +22,7 @@ namespace Loger_Bloger
 
             // Repozitorijumi
             IKorisniciRepozitorijum korisniciRepozitorijum = new KorisniciRepozitorijum(bazaPodataka);
+            ILoggerServis loggerServis = new LoggerServis();
 
             IBiljkaRepozitorijum biljkaRepozitorijum = new BiljkaRepozitorijum(bazaPodataka);
             IParfemRepozitorijum parfemRepozitorijum = new ParfemRepozitorijum(bazaPodataka);
@@ -28,7 +30,7 @@ namespace Loger_Bloger
             ISkladisteRepozitorijum skladisteRepozitorijum = new SkladisteRepozitorijum(bazaPodataka);
 
             // Servisi
-            IAutentifikacijaServis autentifikacijaServis = new AutentifikacioniServis(korisniciRepozitorijum); // TODO: Pass necessary dependencies
+            IAutentifikacijaServis autentifikacijaServis = new AutentifikacioniServis(korisniciRepozitorijum, loggerServis); // TODO: Pass necessary dependencies
             // TODO: Add other necessary services
 
             // Ako nema nijednog korisnika u sistemu, dodati dva nova
