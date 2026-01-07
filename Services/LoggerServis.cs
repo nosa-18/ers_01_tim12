@@ -19,16 +19,11 @@ namespace Services
             throw new NotImplementedException();
         }
 
-        public void Log(TipEvidencije tip, string poruka)
+        public bool Log(TipEvidencije tip, string poruka)
         {
             string zapis = $"{DateTime.Now:dd.MM.yyyy HH:mm:ss} [{tip}] {poruka}";
-
             File.AppendAllText(_putanjaFajla, zapis + Environment.NewLine);
-        }
-
-        bool ILoggerServis.Log(TipEvidencije tip, string poruka)
-        {
-            throw new NotImplementedException();
+            return true;
         }
     }
 }
