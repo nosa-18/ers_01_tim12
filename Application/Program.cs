@@ -73,7 +73,7 @@ namespace Loger_Bloger
             Console.Clear();
             Console.WriteLine($"Uspešno ste prijavljeni kao: {prijavljen.ImePrezime} ({prijavljen.Uloga})");
 
-            var meni = new OpcijeMeni();
+            var meni = new OpcijeMeni(prijavljen);
             meni.PrikaziMeni();
         }
     }
