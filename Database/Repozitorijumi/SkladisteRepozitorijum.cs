@@ -20,12 +20,14 @@ namespace Database.Repozitorijumi
 
         public Skladiste DodajSkladiste(Skladiste skladiste)
         {
-            return new Skladiste();
+
+            bazaPodataka.Tabele.Skladista.Add(skladiste);
+            return skladiste;
         }
 
         public List<Skladiste> SvaSkladista()
         {
-            return new List<Skladiste>();
+            return bazaPodataka.Tabele.Skladista;
         }
     }
 }

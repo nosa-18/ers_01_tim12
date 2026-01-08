@@ -11,5 +11,6 @@ namespace Domain.Repozitorijumi
     {
         public Biljka DodajBiljku(Biljka biljka);
         List<Biljka> GetAll();
+
     }
 }

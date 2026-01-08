@@ -12,7 +12,7 @@ namespace Database.Repozitorijumi
 {
     public class BiljkaRepozitorijum : IBiljkaRepozitorijum
     {
-        IBazaPodataka bazaPodataka;
+        private readonly IBazaPodataka bazaPodataka;
 
         public BiljkaRepozitorijum(IBazaPodataka baza)
         {
@@ -21,12 +21,14 @@ namespace Database.Repozitorijumi
 
         public Biljka DodajBiljku(Biljka biljka)
         {
-            return new Biljka();
+
+            bazaPodataka.Tabele.Biljke.Add(biljka);
+            return biljka;
         }
 
         public List<Biljka> GetAll()
         {
-            return new List<Biljka>();
+            return bazaPodataka.Tabele.Biljke;
         }
 
     }

@@ -29,16 +29,17 @@ namespace Loger_Bloger
             IAmbalazaRepozitorijum ambalazaRepozitorijum = new AmbalazaRepozitorijum(bazaPodataka);
             ISkladisteRepozitorijum skladisteRepozitorijum = new SkladisteRepozitorijum(bazaPodataka);
 
+            //Pocetni podaci
+            var pocetni = new PocetniPodaci(korisniciRepozitorijum, skladisteRepozitorijum, biljkaRepozitorijum, loggerServis);
+            pocetni.Pokreni();
+
+
             // Servisi
             IAutentifikacijaServis autentifikacijaServis = new AutentifikacioniServis(korisniciRepozitorijum, loggerServis); // TODO: Pass necessary dependencies
             // TODO: Add other necessary services
 
-            // Ako nema nijednog korisnika u sistemu, dodati dva nova
-            if (korisniciRepozitorijum.SviKorisnici().Count() == 0)
-            {
-                korisniciRepozitorijum.DodajKorisnika(new Korisnik("menadzer", "123", "Menadzer Prodaje", TipKorisnika.MenadzerProdaje));
-                korisniciRepozitorijum.DodajKorisnika(new Korisnik("prodavac", "123", "Prodavac 1", TipKorisnika.Prodavac));
-            }
+           
+            
 
             // Prezentacioni sloj
             AutentifikacioniMeni am = new AutentifikacioniMeni(autentifikacijaServis);
@@ -75,6 +76,8 @@ namespace Loger_Bloger
 
             var meni = new OpcijeMeni(prijavljen);
             meni.PrikaziMeni();
+
+          
         }
     }
 }
