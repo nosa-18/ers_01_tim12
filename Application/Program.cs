@@ -1,4 +1,5 @@
-﻿using Database.BazaPodataka;
+﻿using Database;
+using Database.BazaPodataka;
 using Database.Repozitorijumi;
 using Domain.BazaPodataka;
 using Domain.Enumeracije;
@@ -17,7 +18,7 @@ namespace Loger_Bloger
         public static void Main()
         {
             // Baza podataka
-            IBazaPodataka bazaPodataka = new InMemoryBazaPodataka();
+            IBazaPodataka bazaPodataka = new JsonBazaPodataka();
 
 
             // Repozitorijumi

@@ -32,8 +32,7 @@ namespace Services.AutenftikacioniServisi
 
             var korisnik = korisniciRepo.PronadjiKorisnikaPoKorisnickomImenu(korisnickoIme);
 
-            
-            if (string.IsNullOrEmpty(korisnik.KorisnickoIme))
+            if (korisnik == null)
             {
                 _logger.Log(
                     TipEvidencije.ERROR,
@@ -70,16 +69,13 @@ namespace Services.AutenftikacioniServisi
                 return (false, new Korisnik());
             }
 
-            var postojeci = korisniciRepo.PronadjiKorisnikaPoKorisnickomImenu(noviKorisnik.KorisnickoIme);
+            var postojeci =
+        korisniciRepo.PronadjiKorisnikaPoKorisnickomImenu(noviKorisnik.KorisnickoIme);
 
-            if (!string.IsNullOrEmpty(postojeci.KorisnickoIme))
-                return (false, new Korisnik()); 
-
-            var dodat = korisniciRepo.DodajKorisnika(noviKorisnik);
-            
-            if (string.IsNullOrEmpty(dodat.KorisnickoIme))
+            if (postojeci != null)
                 return (false, new Korisnik());
 
+            var dodat = korisniciRepo.DodajKorisnika(noviKorisnik);
             return (true, dodat);
         }
     }
