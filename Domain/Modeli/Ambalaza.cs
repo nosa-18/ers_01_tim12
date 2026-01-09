@@ -9,7 +9,7 @@ namespace Domain.Modeli
 {
     public class Ambalaza
     {
-        public int Id { get; set; } = 0;
+        public Guid Id { get; set; } = Guid.NewGuid();
         public string Naziv { get; set; } = string.Empty;
         public string AdresaPosiljaoca { get; set; } = string.Empty;
         public int SkladisteId { get; set; } = 0;
@@ -18,7 +18,7 @@ namespace Domain.Modeli
 
         public Ambalaza() { }
 
-        public Ambalaza(int id, string naziv, string adresaPosiljaoca, int skladisteId, List<Guid> parfemiIds, StatusAmbalaza status)
+        public Ambalaza(Guid id, string naziv, string adresaPosiljaoca, int skladisteId, List<Guid> parfemiIds, StatusAmbalaza status)
         {
             Id = id;
             Naziv = naziv;

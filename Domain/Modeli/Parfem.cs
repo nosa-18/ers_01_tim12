@@ -9,7 +9,7 @@ namespace Domain.Modeli
 {
     public class Parfem
     {
-        public int Id { get; set; } = 0;
+        public Guid Id { get; set; } = Guid.NewGuid();
         public string Naziv { get; set; } = string.Empty;
         public TipParfema Tip { get; set; }
         public int NetoKolicinaMl { get; set; }
@@ -20,7 +20,7 @@ namespace Domain.Modeli
 
         public Parfem() { }
 
-        public Parfem(int id, string naziv, TipParfema tip, int netoKolicinaMl, string serijskiBroj, int biljkaId, DateTime rokTrajanja)
+        public Parfem(Guid id, string naziv, TipParfema tip, int netoKolicinaMl, string serijskiBroj, int biljkaId, DateTime rokTrajanja)
         {
             Id = id;
             Naziv = naziv;

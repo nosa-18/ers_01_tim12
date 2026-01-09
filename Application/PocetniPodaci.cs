@@ -55,10 +55,10 @@ namespace Loger_Bloger
             if (_skladisteRepo.SvaSkladista().Count() == 0)
             {
                 _skladisteRepo.DodajSkladiste(
-                    new Skladiste(1, "Centralno skladište", "Pariz", 50));
+                    new Skladiste( "Centralno skladište", "Pariz", 50));
 
                 _skladisteRepo.DodajSkladiste(
-                    new Skladiste(2, "Pomoćno skladište", "Lion", 30));
+                    new Skladiste( "Pomoćno skladište", "Lion", 30));
 
                 _logger.Log(TipEvidencije.INFO, "Inicijalizator: dodata početna skladišta.");
             }
@@ -69,13 +69,13 @@ namespace Loger_Bloger
             if (_biljkaRepo.GetAll().Count() == 0)
             {
                 _biljkaRepo.DodajBiljku(
-                    new Biljka(1, "Lavanda", 3.5, "Lavandula angustifolia", "Francuska", StanjeBiljke.Posadjena));
+                    new Biljka( "Lavanda", 3.5, "Lavandula angustifolia", "Francuska", StanjeBiljke.Posadjena));
 
                 _biljkaRepo.DodajBiljku(
-                    new Biljka(2, "Ruža", 4.2, "Rosa damascena", "Bugarska", StanjeBiljke.Posadjena));
+                    new Biljka("Ruža", 4.2, "Rosa damascena", "Bugarska", StanjeBiljke.Posadjena));
 
                 _biljkaRepo.DodajBiljku(
-                    new Biljka(3, "Jasmin", 4.8, "Jasminum officinale", "Indija", StanjeBiljke.Posadjena));
+                    new Biljka("Jasmin", 4.8, "Jasminum officinale", "Indija", StanjeBiljke.Posadjena));
 
                 _logger.Log(TipEvidencije.INFO, "Inicijalizator: dodate početne biljke.");
             }

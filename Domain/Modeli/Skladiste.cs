@@ -8,16 +8,16 @@ namespace Domain.Modeli
 {
     public class Skladiste
     {
-        public int Id { get; set; } = 0;
+        public Guid Id { get; set; } = Guid.NewGuid();
         public string Naziv { get; set; } = string.Empty;
         public string Lokacija { get; set; } = string.Empty;
         public int MaksimalniBrojAmbalaza { get; set; }
 
         public Skladiste() { }
 
-        public Skladiste(int id, string naziv, string lokacija, int maksimalniBrojAmbalaza)
+        public Skladiste(string naziv, string lokacija, int maksimalniBrojAmbalaza)
         {
-            Id = id;
+            Id = Guid.NewGuid();
             Naziv = naziv;
             Lokacija = lokacija;
             MaksimalniBrojAmbalaza = maksimalniBrojAmbalaza;

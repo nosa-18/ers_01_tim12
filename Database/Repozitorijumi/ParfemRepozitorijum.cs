@@ -20,14 +20,12 @@ namespace Database.Repozitorijumi
 
         public Parfem DodajParfem(Parfem parfem)
         {
-            if (parfem.Id == 0)
-            {
-                parfem.Id += 1;
-            }
 
             parfem.SerijskiBroj = $"PP-2025-{parfem.Id}";
 
             Parfem.Add(parfem);
+
+            bazaPodataka.SacuvajPromene();
 
             return parfem;
         }
