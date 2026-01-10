@@ -18,5 +18,8 @@ namespace Services
             string zemljaPorijekla,
             bool automatskaSadnja
         );
+
+        List<Biljka> GetSveBiljke();
+        bool PromijeniJacinuAromaticnihUlja(Guid biljkaId, double procenat);
     }
 }

@@ -31,5 +31,27 @@ namespace Database.Repozitorijumi
             return bazaPodataka.Tabele.Biljke;
         }
 
+        public Biljka GetById(Guid id)
+        {
+            return bazaPodataka.Tabele.Biljke
+                .FirstOrDefault(b => b.Id == id);
+        }
+
+        public void Update(Biljka biljka)
+        {
+            var postojeca = bazaPodataka.Tabele.Biljke
+                .FirstOrDefault(b => b.Id == biljka.Id);
+
+            if (postojeca == null)
+                return;
+
+            postojeca.OpstiNaziv = biljka.OpstiNaziv;
+            postojeca.LatinskiNaziv = biljka.LatinskiNaziv;
+            postojeca.ZemljaPorekla = biljka.ZemljaPorekla;
+            postojeca.JacinaAromaticnihUlja = biljka.JacinaAromaticnihUlja;
+            postojeca.Stanje = biljka.Stanje;
+
+            bazaPodataka.SacuvajPromene();
+        }
     }
 }

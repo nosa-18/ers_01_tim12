@@ -21,6 +21,7 @@ namespace Presentation.Meni
             Console.Clear();
             Console.WriteLine("===== PROIZVODNJA =====");
             Console.WriteLine("1) Sadnja nove biljke");
+            Console.WriteLine("2) Promjena jačine aromatičnih ulja");
             Console.WriteLine("0) Nazad");
             Console.Write("Izbor: ");
 
@@ -30,6 +31,10 @@ namespace Presentation.Meni
             {
                 case "1":
                     SadnjaBiljke();
+                    break;
+
+                case "2":
+                    PromjenaJacine();
                     break;
 
                 case "0":
@@ -68,5 +73,41 @@ namespace Presentation.Meni
             Console.WriteLine($"Jačina ulja: {biljka.JacinaAromaticnihUlja}");
             Console.ReadLine();
         }
+
+        private void PromjenaJacine()
+        {
+            Console.Clear();
+            Console.WriteLine("=== PROMJENA JAČINE AROMATIČNIH ULJA ===");
+
+            var biljke = _proizvodnjaServis.GetSveBiljke();
+
+            if (!biljke.Any())
+            {
+                Console.WriteLine("Nema dostupnih biljaka.");
+                Console.ReadLine();
+                return;
+            }
+
+            foreach (var b in biljke)
+            {
+                Console.WriteLine($"{b.Id} - {b.OpstiNaziv} ({b.JacinaAromaticnihUlja})");
+            }
+
+            Console.Write("Unesite ID biljke: ");
+            Guid id = Guid.Parse(Console.ReadLine() ?? "");
+
+            Console.Write("Unesite procenat promjene (npr. 10 ili -15): ");
+            double procenat = double.Parse(Console.ReadLine() ?? "0");
+
+            bool uspjeh = _proizvodnjaServis.PromijeniJacinuAromaticnihUlja(id, procenat);
+
+            if (uspjeh)
+                Console.WriteLine("Jačina uspješno promijenjena.");
+            else
+                Console.WriteLine("Greška: biljka ne postoji.");
+
+            Console.ReadLine();
+        }
+
     }
 }

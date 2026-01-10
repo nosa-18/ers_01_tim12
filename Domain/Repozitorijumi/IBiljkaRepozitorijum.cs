@@ -11,6 +11,8 @@ namespace Domain.Repozitorijumi
     {
         public Biljka DodajBiljku(Biljka biljka);
         List<Biljka> GetAll();
+        Biljka GetById(Guid id);
+        void Update(Biljka biljka);
 
     }
 }

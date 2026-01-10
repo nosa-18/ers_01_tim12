@@ -50,6 +50,39 @@ namespace Services
 
             return biljka;
         }
+
+        public List<Biljka> GetSveBiljke()
+        {
+            return _biljkaRepo.GetAll();
+        }
+
+        public bool PromijeniJacinuAromaticnihUlja(Guid biljkaId, double procenat)
+        {
+            var biljka = _biljkaRepo.GetById(biljkaId);
+
+            if (biljka == null)
+                throw new Exception("Biljka ne postoji.");
+
+            double promjena = biljka.JacinaAromaticnihUlja * (procenat / 100.0);
+            double novaJacina = biljka.JacinaAromaticnihUlja + promjena;
+
+            // ograničenja
+            if (novaJacina < 1.0)
+                novaJacina = 1.0;
+
+            if (novaJacina > 5.0)
+                novaJacina = 5.0;
+
+            biljka.JacinaAromaticnihUlja = Math.Round(novaJacina, 2);
+
+            _biljkaRepo.Update(biljka);
+
+            _logger.Log(
+                TipEvidencije.INFO, $"Promijenjena jačina ulja biljke {biljka.OpstiNaziv} za {procenat}%"
+            );
+
+            return true;
+        }
     }
 }
 
