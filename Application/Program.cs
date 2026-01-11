@@ -30,6 +30,8 @@ namespace Loger_Bloger
             IAmbalazaRepozitorijum ambalazaRepozitorijum = new AmbalazaRepozitorijum(bazaPodataka);
             ISkladisteRepozitorijum skladisteRepozitorijum = new SkladisteRepozitorijum(bazaPodataka);
 
+            IProizvodnjaServisi proizvodnjaServis = new ProizvodnjaServisi(biljkaRepozitorijum, loggerServis);
+
             //Pocetni podaci
             var pocetni = new PocetniPodaci(korisniciRepozitorijum, skladisteRepozitorijum, biljkaRepozitorijum, loggerServis);
             pocetni.Pokreni();
@@ -75,10 +77,11 @@ namespace Loger_Bloger
             Console.Clear();
             Console.WriteLine($"Uspešno ste prijavljeni kao: {prijavljen.ImePrezime} ({prijavljen.Uloga})");
 
-            var meni = new OpcijeMeni(prijavljen);
+            var proizvodnjaMeni = new ProizvodnjaMeni(proizvodnjaServis);
+            var meni = new OpcijeMeni(prijavljen, proizvodnjaMeni);
             meni.PrikaziMeni();
 
-          
+         
         }
     }
 }

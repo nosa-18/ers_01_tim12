@@ -8,9 +8,12 @@ namespace Presentation.Meni
 
         private readonly Korisnik korisnik;
 
-        public OpcijeMeni(Korisnik korisnik)
+        private readonly ProizvodnjaMeni proizvodnjaMeni;
+
+        public OpcijeMeni(Korisnik korisnik, ProizvodnjaMeni proizvodnjaMeni)
         {
             this.korisnik = korisnik;
+            this.proizvodnjaMeni = proizvodnjaMeni;
         }
 
         public void PrikaziMeni()
@@ -22,6 +25,7 @@ namespace Presentation.Meni
                 Console.Clear();
                 Console.WriteLine("============================================ MENI ============================================");
                 Console.WriteLine("1) Prodaja parfema");
+                Console.WriteLine("2) Proizvodnja");
 
                 if (korisnik.Uloga == TipKorisnika.MenadzerProdaje)
                 {
@@ -41,6 +45,10 @@ namespace Presentation.Meni
                         break;
 
                     case "2":
+                        proizvodnjaMeni.PrikaziMeni();
+                        break;
+
+                    case "3":
                         if (korisnik.Uloga == TipKorisnika.MenadzerProdaje)
                         {
                             Console.WriteLine("TODO: pregled svih fiskalnih računa");
