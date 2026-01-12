@@ -20,12 +20,14 @@ namespace Database.Repozitorijumi
 
         public Ambalaza DodajAmbalazu(Ambalaza ambalaza)
         {
-            return new Ambalaza();
+            bazaPodataka.Tabele.Ambalaze.Add(ambalaza);
+            bazaPodataka.SacuvajPromene();
+            return ambalaza;
         }
 
         public List<Ambalaza> SveAmbalaze()
         {
-            return new List<Ambalaza>();
+            return bazaPodataka.Tabele.Ambalaze;
         }
 
     }

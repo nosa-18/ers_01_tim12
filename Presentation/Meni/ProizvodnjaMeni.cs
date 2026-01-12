@@ -100,10 +100,34 @@ namespace Presentation.Meni
             }
 
             Console.Write("Unesite ID biljke: ");
-            Guid id = Guid.Parse(Console.ReadLine() ?? "");
+            string unosId = Console.ReadLine() ?? "";
+
+            if (!Guid.TryParse(unosId.Trim(), out Guid id))
+            {
+                Console.WriteLine("Neispravan format ID-a (GUID).");
+                Console.WriteLine("Enter za nastavak...");
+                Console.ReadLine();
+                return;
+            }
+
+            if (!biljke.Any(b => b.Id == id))
+            {
+                Console.WriteLine("Ne postoji biljka sa tim ID-om.");
+                Console.WriteLine("Enter za nastavak...");
+                Console.ReadLine();
+                return;
+            }
 
             Console.Write("Unesite procenat promjene (npr. 10 ili -15): ");
-            double procenat = double.Parse(Console.ReadLine() ?? "0");
+            string unosProc = Console.ReadLine() ?? "";
+
+            if (!double.TryParse(unosProc.Trim(), out double procenat))
+            {
+                Console.WriteLine("Neispravan unos procenta. Unesi broj (npr. 10 ili -15).");
+                Console.WriteLine("Enter za nastavak...");
+                Console.ReadLine();
+                return;
+            }
 
             bool uspjeh = _proizvodnjaServis.PromijeniJacinuAromaticnihUlja(id, procenat);
 
@@ -132,7 +156,24 @@ namespace Presentation.Meni
                 Console.WriteLine($"{b.Id} - {b.OpstiNaziv}");
             }
             Console.Write("Unesite ID biljke za berbu: ");
-            Guid id = Guid.Parse(Console.ReadLine() ?? "");
+            string unosId = Console.ReadLine() ?? "";
+
+            if (!Guid.TryParse(unosId.Trim(), out Guid id))
+            {
+                Console.WriteLine("Neispravan format ID-a (GUID).");
+                Console.WriteLine("Enter za nastavak...");
+                Console.ReadLine();
+                return;
+            }
+
+            if (!biljke.Any(b => b.Id == id))
+            {
+                Console.WriteLine("Ne postoji posađena biljka sa tim ID-om.");
+                Console.WriteLine("Enter za nastavak...");
+                Console.ReadLine();
+                return;
+            }
+
 
             bool uspeh = _proizvodnjaServis.UberiBiljku(id);
 

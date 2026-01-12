@@ -42,7 +42,23 @@ namespace Presentation.Meni
             }
 
             Console.Write("\nUnesite ID biljke: ");
-            Guid biljkaId = Guid.Parse(Console.ReadLine() ?? "");
+            string unosId = Console.ReadLine() ?? "";
+
+            if (!Guid.TryParse(unosId.Trim(), out Guid biljkaId))
+            {
+                Console.WriteLine("Neispravan format ID-a (GUID). Pokušajte ponovo.");
+                Console.WriteLine("Enter za nastavak...");
+                Console.ReadLine();
+                return;
+            }
+
+            if (!ubranaBiljke.Any(b => b.Id == biljkaId))
+            {
+                Console.WriteLine("Ne postoji ubrana biljka sa tim ID-om.");
+                Console.WriteLine("Enter za nastavak...");
+                Console.ReadLine();
+                return;
+            }
 
             Console.WriteLine("Izaberite tip parfema:");
             Console.WriteLine("1) Parfem");

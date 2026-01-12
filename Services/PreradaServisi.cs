@@ -16,12 +16,15 @@ namespace Services
         private readonly IBiljkaRepozitorijum _biljkaRepo;
         private readonly IParfemRepozitorijum _parfemRepo;
         private readonly ILoggerServis _logger;
+        private readonly IProizvodnjaServisi _proizvodnjaServis;
 
-        public PreradaServisi(IBiljkaRepozitorijum biljkaRepo,IParfemRepozitorijum parfemRepo, ILoggerServis logger)
+
+        public PreradaServisi(IBiljkaRepozitorijum biljkaRepo,IParfemRepozitorijum parfemRepo, ILoggerServis logger, IProizvodnjaServisi proizvodnjaServis)
         {
             _biljkaRepo = biljkaRepo;
             _parfemRepo = parfemRepo;
             _logger = logger;
+            _proizvodnjaServis = proizvodnjaServis;
         }
 
         public Parfem PreradiBiljkuUParfem(Guid biljkaId, TipParfema tip)
@@ -33,6 +36,7 @@ namespace Services
 
             if (biljka.Stanje != StanjeBiljke.Ubrana)
                 throw new Exception("Biljka mora biti ubrana da bi se preradila.");
+            BalansirajJacinuAkoTreba(biljka);
 
             var parfem = new Parfem
             {
@@ -54,6 +58,36 @@ namespace Services
             );
 
             return parfem;
+        }
+
+        private void BalansirajJacinuAkoTreba(Biljka preradjenaBiljka)
+        {
+            const double granica = 4.00;
+
+            if (preradjenaBiljka.JacinaAromaticnihUlja <= granica)
+                return;
+
+            
+            double odstupanje = preradjenaBiljka.JacinaAromaticnihUlja - granica;
+            int procenatOdstupanja = (int)Math.Round(odstupanje * 100); 
+
+            _logger.Log(TipEvidencije.WARNING,
+                $"Prekoračena jačina ulja ({preradjenaBiljka.JacinaAromaticnihUlja:F2} > 4.00). " +
+                $"Pokrećem balansiranje (odstupanje ~ {procenatOdstupanja}%).");
+
+            var nova = _proizvodnjaServis.ZasadiNovuBiljku(
+                preradjenaBiljka.OpstiNaziv,
+                preradjenaBiljka.LatinskiNaziv,
+                preradjenaBiljka.ZemljaPorekla,
+                true
+            );
+
+             
+            int promenaProc = procenatOdstupanja - 100; 
+            _proizvodnjaServis.PromijeniJacinuAromaticnihUlja(nova.Id, promenaProc);
+
+            _logger.Log(TipEvidencije.INFO,
+                $"Balansiranje završeno. Nova biljka (Id={nova.Id}) je podešena za {promenaProc}%.");
         }
 
     }

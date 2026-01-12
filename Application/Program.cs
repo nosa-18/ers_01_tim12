@@ -29,9 +29,13 @@ namespace Loger_Bloger
             IParfemRepozitorijum parfemRepozitorijum = new ParfemRepozitorijum(bazaPodataka);
             IAmbalazaRepozitorijum ambalazaRepozitorijum = new AmbalazaRepozitorijum(bazaPodataka);
             ISkladisteRepozitorijum skladisteRepozitorijum = new SkladisteRepozitorijum(bazaPodataka);
+            
+
 
             IProizvodnjaServisi proizvodnjaServis = new ProizvodnjaServisi(biljkaRepozitorijum, loggerServis);
-            IPreradaServisi preradaServis = new PreradaServisi(biljkaRepozitorijum, parfemRepozitorijum, loggerServis);
+            IPreradaServisi preradaServis = new PreradaServisi(biljkaRepozitorijum, parfemRepozitorijum, loggerServis,proizvodnjaServis);
+            IPakovanjeServis pakovanjeServis = new PakovanjeServis(parfemRepozitorijum, ambalazaRepozitorijum, loggerServis);
+
 
             //Pocetni podaci
             var pocetni = new PocetniPodaci(korisniciRepozitorijum, skladisteRepozitorijum, biljkaRepozitorijum, loggerServis);
@@ -80,7 +84,9 @@ namespace Loger_Bloger
 
             var proizvodnjaMeni = new ProizvodnjaMeni(proizvodnjaServis);
             var preradaMeni = new PreradaMeni(preradaServis, biljkaRepozitorijum);
-            var meni = new OpcijeMeni(prijavljen, proizvodnjaMeni,preradaMeni);
+            var pakovanjeMeni = new PakovanjeMeni(pakovanjeServis);
+
+            var meni = new OpcijeMeni(prijavljen, proizvodnjaMeni,preradaMeni,pakovanjeMeni);
             meni.PrikaziMeni();
 
          

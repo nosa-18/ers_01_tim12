@@ -16,14 +16,21 @@ namespace Services
 
         public bool EvidentirajDogadjaj(TipEvidencije tip, string poruka)
         {
-            throw new NotImplementedException();
+            return Log(tip, poruka);
         }
 
         public bool Log(TipEvidencije tip, string poruka)
         {
-            string zapis = $"{DateTime.Now:dd.MM.yyyy HH:mm:ss} [{tip}] {poruka}";
-            File.AppendAllText(_putanjaFajla, zapis + Environment.NewLine);
-            return true;
+            try
+            {
+                string zapis = $"{DateTime.Now:dd.MM.yyyy HH:mm:ss} [{tip}] {poruka}";
+                File.AppendAllText(_putanjaFajla, zapis + Environment.NewLine);
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 }
