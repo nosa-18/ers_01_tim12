@@ -10,6 +10,7 @@ using Presentation.Authentifikacija;
 using Presentation.Meni;
 using Services;
 using Services.AutenftikacioniServisi;
+using Services.Skladiste;
 
 namespace Loger_Bloger
 {
@@ -34,7 +35,6 @@ namespace Loger_Bloger
 
             IProizvodnjaServisi proizvodnjaServis = new ProizvodnjaServisi(biljkaRepozitorijum, loggerServis);
             IPreradaServisi preradaServis = new PreradaServisi(biljkaRepozitorijum, parfemRepozitorijum, loggerServis,proizvodnjaServis);
-            IPakovanjeServis pakovanjeServis = new PakovanjeServis(parfemRepozitorijum, ambalazaRepozitorijum, loggerServis);
 
 
             //Pocetni podaci
@@ -81,6 +81,20 @@ namespace Loger_Bloger
             }
             Console.Clear();
             Console.WriteLine($"Uspešno ste prijavljeni kao: {prijavljen.ImePrezime} ({prijavljen.Uloga})");
+
+            ISkladisteServis skladisteServis;
+
+            if (prijavljen.Uloga == TipKorisnika.MenadzerProdaje)
+            {
+                skladisteServis = new DistribucioniCentarServis();
+            }
+            else
+            {
+                skladisteServis = new MagacinServis();
+            }
+
+            IPakovanjeServis pakovanjeServis = new PakovanjeServis(parfemRepozitorijum, ambalazaRepozitorijum, loggerServis, skladisteServis);
+
 
             var proizvodnjaMeni = new ProizvodnjaMeni(proizvodnjaServis);
             var preradaMeni = new PreradaMeni(preradaServis, biljkaRepozitorijum);

@@ -16,13 +16,47 @@ namespace Services
         private readonly IParfemRepozitorijum _parfemRepo;
         private readonly IAmbalazaRepozitorijum _ambalazaRepo;
         private readonly ILoggerServis _logger;
+        private readonly ISkladisteServis _skladisteServis;
 
-        public PakovanjeServis(IParfemRepozitorijum parfemRepo,IAmbalazaRepozitorijum ambalazaRepo,ILoggerServis logger)
+
+        public PakovanjeServis(IParfemRepozitorijum parfemRepo,IAmbalazaRepozitorijum ambalazaRepo,ILoggerServis logger, ISkladisteServis skladisteServis)
         {
             _parfemRepo = parfemRepo;
             _ambalazaRepo = ambalazaRepo;
             _logger = logger;
+            _skladisteServis = skladisteServis;
         }
+
+        public Ambalaza PoslajiAmbalazuUSkladiste()
+        {
+            var ambalaza = _ambalazaRepo
+                .SveAmbalaze()
+                .FirstOrDefault(a => a.Status == StatusAmbalaza.Spakovana);
+
+            if (ambalaza == null)
+            {
+                _logger.Log(
+                    TipEvidencije.WARNING,
+                    "Pokušaj slanja ambalaže, ali nema spakovane ambalaže."
+                );
+
+                throw new Exception(
+                    "Nema spakovane ambalaže. Potrebno je prvo spakovati parfeme."
+                );
+            }
+
+            _skladisteServis.PrimiAmbalazu(ambalaza);
+            ambalaza.Status = StatusAmbalaza.Poslata;
+
+            _logger.Log(
+                TipEvidencije.INFO,
+                $"Ambalaža {ambalaza.Id} poslata u skladište."
+            );
+
+            return ambalaza;
+        }
+
+
         public Ambalaza SpakujParfeme(TipParfema tip, int kolicina)
         {
             if (kolicina <= 0)

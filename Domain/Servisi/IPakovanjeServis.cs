@@ -11,5 +11,7 @@ namespace Domain.Servisi
     public interface IPakovanjeServis
     {
         Ambalaza SpakujParfeme(TipParfema tip, int kolicina);
+        Ambalaza PoslajiAmbalazuUSkladiste();
+
     }
 }
