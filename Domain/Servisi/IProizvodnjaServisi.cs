@@ -20,6 +20,14 @@ namespace Services
         );
 
         List<Biljka> GetSveBiljke();
+
+        Parfem PreradiBiljkuUParfem(
+        Guid biljkaId,
+        string nazivParfema,
+        double jacinaMirisa
+        );
         bool PromijeniJacinuAromaticnihUlja(Guid biljkaId, double procenat);
+
+        bool UberiBiljku(Guid biljkaId);
     }
 }

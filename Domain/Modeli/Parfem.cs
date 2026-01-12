@@ -31,9 +31,6 @@ namespace Domain.Modeli
             RokTrajanja = rokTrajanja;
         }
 
-        public static void Add(Parfem parfem)
-        {
-            throw new NotImplementedException();
-        }
+        
     }
 }

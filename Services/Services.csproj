@@ -12,6 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Authentifikacija\" />
     <Folder Include="LoggerServisi\" />
   </ItemGroup>
 

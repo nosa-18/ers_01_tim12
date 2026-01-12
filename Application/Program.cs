@@ -31,6 +31,7 @@ namespace Loger_Bloger
             ISkladisteRepozitorijum skladisteRepozitorijum = new SkladisteRepozitorijum(bazaPodataka);
 
             IProizvodnjaServisi proizvodnjaServis = new ProizvodnjaServisi(biljkaRepozitorijum, loggerServis);
+            IPreradaServisi preradaServis = new PreradaServisi(biljkaRepozitorijum, parfemRepozitorijum, loggerServis);
 
             //Pocetni podaci
             var pocetni = new PocetniPodaci(korisniciRepozitorijum, skladisteRepozitorijum, biljkaRepozitorijum, loggerServis);
@@ -78,7 +79,8 @@ namespace Loger_Bloger
             Console.WriteLine($"Uspešno ste prijavljeni kao: {prijavljen.ImePrezime} ({prijavljen.Uloga})");
 
             var proizvodnjaMeni = new ProizvodnjaMeni(proizvodnjaServis);
-            var meni = new OpcijeMeni(prijavljen, proizvodnjaMeni);
+            var preradaMeni = new PreradaMeni(preradaServis, biljkaRepozitorijum);
+            var meni = new OpcijeMeni(prijavljen, proizvodnjaMeni,preradaMeni);
             meni.PrikaziMeni();
 
          

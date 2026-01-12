@@ -23,16 +23,16 @@ namespace Database.Repozitorijumi
 
             parfem.SerijskiBroj = $"PP-2025-{parfem.Id}";
 
-            Parfem.Add(parfem);
+            bazaPodataka.Tabele.Parfemi.Add(parfem);
 
             bazaPodataka.SacuvajPromene();
 
             return parfem;
         }
 
-        List<Parfem> IParfemRepozitorijum.SviParfemi()
+        public List<Parfem> SviParfemi()
         {
-            return new List<Parfem>();
+            return bazaPodataka.Tabele.Parfemi;
         }
     }
 }

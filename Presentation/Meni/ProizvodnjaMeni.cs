@@ -1,4 +1,5 @@
-﻿using Services;
+﻿using Domain.Enumeracije;
+using Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,6 +23,7 @@ namespace Presentation.Meni
             Console.WriteLine("===== PROIZVODNJA =====");
             Console.WriteLine("1) Sadnja nove biljke");
             Console.WriteLine("2) Promjena jačine aromatičnih ulja");
+            Console.WriteLine("3) Berba biljke");
             Console.WriteLine("0) Nazad");
             Console.Write("Izbor: ");
 
@@ -35,6 +37,10 @@ namespace Presentation.Meni
 
                 case "2":
                     PromjenaJacine();
+                    break;
+
+                case "3":
+                    BerbaBiljke();
                     break;
 
                 case "0":
@@ -107,6 +113,35 @@ namespace Presentation.Meni
                 Console.WriteLine("Greška: biljka ne postoji.");
 
             Console.ReadLine();
+        }
+        private void BerbaBiljke()
+        {
+            Console.Clear();
+            Console.WriteLine("=== BERBA BILJKE ===");
+
+            var biljke = _proizvodnjaServis.GetSveBiljke().Where(b => b.Stanje == StanjeBiljke.Posadjena).ToList();
+
+            if (!biljke.Any())
+            {
+                Console.WriteLine("Nema posađenih biljaka za berbu.");
+                Console.ReadLine();
+                return;
+            }
+            foreach (var b in biljke)
+            {
+                Console.WriteLine($"{b.Id} - {b.OpstiNaziv}");
+            }
+            Console.Write("Unesite ID biljke za berbu: ");
+            Guid id = Guid.Parse(Console.ReadLine() ?? "");
+
+            bool uspeh = _proizvodnjaServis.UberiBiljku(id);
+
+            Console.WriteLine(uspeh
+                ? "Biljka je uspešno ubrana."
+                : "Greška: biljka ne postoji ili nije u stanju za berbu.");
+
+            Console.ReadLine();
+
         }
 
     }

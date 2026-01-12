@@ -83,6 +83,33 @@ namespace Services
 
             return true;
         }
+
+        public bool UberiBiljku(Guid biljkaId)
+        {
+            var biljka = _biljkaRepo.GetById(biljkaId);
+            if (biljka == null)
+                return false;
+
+            if (biljka.Stanje != StanjeBiljke.Posadjena)
+                return false;
+
+            biljka.Stanje = StanjeBiljke.Ubrana;
+
+            _biljkaRepo.Update(biljka);
+
+            _logger.Log(
+                TipEvidencije.INFO,
+                $"Biljka '{biljka.OpstiNaziv}' je ubrana."
+            );
+
+            return true;
+
+        }
+
+        public Parfem PreradiBiljkuUParfem(Guid biljkaId, string nazivParfema, double jacinaMirisa)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
 
