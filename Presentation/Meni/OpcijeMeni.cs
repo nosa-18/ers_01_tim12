@@ -8,6 +8,8 @@ namespace Presentation.Meni
 
         private readonly Korisnik korisnik;
 
+        private readonly ProdajaMeni prodajaMeni;
+
         private readonly ProizvodnjaMeni proizvodnjaMeni;
 
         private readonly PreradaMeni preradaMeni;
@@ -15,12 +17,15 @@ namespace Presentation.Meni
         private readonly PakovanjeMeni pakovanjeMeni;
 
 
-        public OpcijeMeni(Korisnik korisnik, ProizvodnjaMeni proizvodnjaMeni, PreradaMeni preradaMeni, PakovanjeMeni pakovanjeMeni)
+       
+        public OpcijeMeni(Korisnik korisnik,ProdajaMeni prodajaMeni ,ProizvodnjaMeni proizvodnjaMeni, PreradaMeni preradaMeni, PakovanjeMeni pakovanjeMeni )
         {
             this.korisnik = korisnik;
+            this.prodajaMeni = prodajaMeni;
             this.proizvodnjaMeni = proizvodnjaMeni;
             this.preradaMeni = preradaMeni;
             this.pakovanjeMeni = pakovanjeMeni;
+           
         }
 
         public void PrikaziMeni()
@@ -50,8 +55,7 @@ namespace Presentation.Meni
                 switch (izbor)
                 {
                     case "1":
-                        Console.WriteLine("TODO: prodaja parfema");
-                        Console.ReadLine();
+                        prodajaMeni.PrikaziMeni();
                         break;
 
                     case "2":

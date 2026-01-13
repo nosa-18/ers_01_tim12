@@ -17,10 +17,11 @@ namespace Domain.Modeli
         public int BiljkaId { get; set; }
         public DateTime RokTrajanja { get; set; }
 
+        public int KolicinaNaStanju { get; set; }
 
         public Parfem() { }
 
-        public Parfem(Guid id, string naziv, TipParfema tip, int netoKolicinaMl, string serijskiBroj, int biljkaId, DateTime rokTrajanja)
+        public Parfem(Guid id, string naziv, TipParfema tip, int netoKolicinaMl, string serijskiBroj, int biljkaId, DateTime rokTrajanja, int kolicinaNaStanju)
         {
             Id = id;
             Naziv = naziv;
@@ -29,6 +30,7 @@ namespace Domain.Modeli
             SerijskiBroj = serijskiBroj;
             BiljkaId = biljkaId;
             RokTrajanja = rokTrajanja;
+            KolicinaNaStanju = kolicinaNaStanju;
         }
 
         

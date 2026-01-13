@@ -35,8 +35,9 @@ namespace Loger_Bloger
 
             IProizvodnjaServisi proizvodnjaServis = new ProizvodnjaServisi(biljkaRepozitorijum, loggerServis);
             IPreradaServisi preradaServis = new PreradaServisi(biljkaRepozitorijum, parfemRepozitorijum, loggerServis,proizvodnjaServis);
-
-
+            IProdajaServis prodajaServis = new ProdajaServis(parfemRepozitorijum);
+            IKatalogParfemaServis katalogParfemaServis = new KatalogParfemaServis(parfemRepozitorijum);
+            KatalogParfemaMeni katalogParfemaMeni = new KatalogParfemaMeni(katalogParfemaServis);
             //Pocetni podaci
             var pocetni = new PocetniPodaci(korisniciRepozitorijum, skladisteRepozitorijum, biljkaRepozitorijum, loggerServis);
             pocetni.Pokreni();
@@ -99,8 +100,9 @@ namespace Loger_Bloger
             var proizvodnjaMeni = new ProizvodnjaMeni(proizvodnjaServis);
             var preradaMeni = new PreradaMeni(preradaServis, biljkaRepozitorijum);
             var pakovanjeMeni = new PakovanjeMeni(pakovanjeServis);
+            var prodajaMeni = new ProdajaMeni(prodajaServis,katalogParfemaMeni);
 
-            var meni = new OpcijeMeni(prijavljen, proizvodnjaMeni,preradaMeni,pakovanjeMeni);
+            var meni = new OpcijeMeni(prijavljen,prodajaMeni, proizvodnjaMeni,preradaMeni,pakovanjeMeni);
             meni.PrikaziMeni();
 
          

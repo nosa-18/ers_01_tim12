@@ -34,5 +34,9 @@ namespace Database.Repozitorijumi
         {
             return bazaPodataka.Tabele.Parfemi;
         }
+        public Parfem NadjiPoId(Guid id)
+        {
+            return bazaPodataka.Tabele.Parfemi.FirstOrDefault(p =>p.Id == id);
+        }
     }
 }
