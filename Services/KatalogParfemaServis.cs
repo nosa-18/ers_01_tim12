@@ -21,7 +21,7 @@ namespace Services
 
         public List<Parfem> PrikaziKatalog()
         {
-            return parfemRepozitorijum.SviParfemi();
+            return parfemRepozitorijum.SviParfemi().Where(p=> p.KolicinaNaStanju>0).ToList();
         }
 
     }

@@ -32,7 +32,7 @@ namespace Presentation.Meni
                 foreach (var p in parfemi)
                 {
                     Console.WriteLine(
-                        $"{p.Id} | {p.Naziv} | {p.Tip} | {p.NetoKolicinaMl}ml | Rok: {p.RokTrajanja:dd.MM.yyyy}"
+                        $"{p.Id} | {p.Naziv} | {p.Tip} | {p.NetoKolicinaMl}ml | Na stanju: {p.KolicinaNaStanju} | Rok: {p.RokTrajanja:dd.MM.yyyy}"
                     );
                 }
             }

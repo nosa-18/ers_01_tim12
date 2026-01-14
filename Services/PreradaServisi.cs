@@ -35,26 +35,39 @@ namespace Services
                 throw new Exception("Biljka ne postoji.");
 
             if (biljka.Stanje != StanjeBiljke.Ubrana)
-                throw new Exception("Biljka mora biti ubrana da bi se preradila.");
-            BalansirajJacinuAkoTreba(biljka);
+                throw new Exception("Biljka mora biti ubrana.");
 
-            var parfem = new Parfem
+            string nazivParfema = $"Parfem od {biljka.OpstiNaziv}";
+
+            var parfem = _parfemRepo.SviParfemi().FirstOrDefault(p => p.Naziv == nazivParfema && p.Tip == tip);
+
+            if (parfem != null)
             {
-                Id = Guid.NewGuid(),
-                Naziv = $"Parfem od {biljka.OpstiNaziv}",
-                Tip = tip,
-                NetoKolicinaMl = 50,
-                BiljkaId = biljka.Id.GetHashCode(),
-                RokTrajanja = DateTime.Now.AddYears(2)
-            };
+               
+                parfem.KolicinaNaStanju++;
+                _parfemRepo.Sacuvaj();
+            }
+            else
+            {
+               
+                parfem = new Parfem
+                {
+                    Id = Guid.NewGuid(),
+                    Naziv = nazivParfema,
+                    Tip = tip,
+                    NetoKolicinaMl = 50,
+                    RokTrajanja = DateTime.Now.AddYears(2),
+                    KolicinaNaStanju = 1
+                };
 
-            _parfemRepo.DodajParfem(parfem);
+                _parfemRepo.DodajParfem(parfem);
+                _parfemRepo.Sacuvaj();
+            }
 
             biljka.Stanje = StanjeBiljke.Preradjenja;
             _biljkaRepo.Update(biljka);
 
-            _logger.Log( TipEvidencije.INFO,
-                $"Biljka {biljka.OpstiNaziv} prerađena u parfem ({parfem.Naziv})."
+            _logger.Log(TipEvidencije.INFO,$"Biljka {biljka.OpstiNaziv} prerađena u parfem {parfem.Naziv}. Trenutna količina: {parfem.KolicinaNaStanju}"
             );
 
             return parfem;

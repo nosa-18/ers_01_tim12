@@ -12,10 +12,12 @@ namespace Database.Repozitorijumi
     public class ParfemRepozitorijum : IParfemRepozitorijum
     {
         IBazaPodataka bazaPodataka;
+       
 
         public ParfemRepozitorijum(IBazaPodataka baza)
         {
             bazaPodataka = baza;
+           
         }
 
         public Parfem DodajParfem(Parfem parfem)
@@ -34,9 +36,10 @@ namespace Database.Repozitorijumi
         {
             return bazaPodataka.Tabele.Parfemi;
         }
-        public Parfem NadjiPoId(Guid id)
+        public void Sacuvaj()
         {
-            return bazaPodataka.Tabele.Parfemi.FirstOrDefault(p =>p.Id == id);
+            bazaPodataka.SacuvajPromene();
         }
+        
     }
 }

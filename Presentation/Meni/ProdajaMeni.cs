@@ -40,7 +40,22 @@ namespace Presentation.Meni
                         break;
 
                     case "2":
-                        Console.WriteLine("Prodaja parfema (US #2)");
+                        Console.Write("Unesi ID parfema: ");
+                        Guid id = Guid.Parse(Console.ReadLine());
+
+                        Console.Write("Unesi količinu: ");
+                        int kolicina = int.Parse(Console.ReadLine());
+
+                        try
+                        {
+                            prodajaServis.ProdajParfem(id, kolicina);
+                            Console.WriteLine("Prodaja uspešno izvršena.");
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine(ex.Message);
+                        }
+                        Console.WriteLine("ENTER za nastavak");
                         Console.ReadLine();
                         break;
 
