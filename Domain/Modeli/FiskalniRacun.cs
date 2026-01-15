@@ -13,9 +13,23 @@ namespace Domain.Modeli
         public TipProdaje TipProdaje { get; set; }
         public NacinPlacanja NacinPlacanja { get; set; }
 
-        public Dictionary<long, int> Stavke { get; set; } = new();
+        public Dictionary<Parfem, int> Stavke { get; set; } = new();
 
-        public decimal UkupanIznos { get; set; }
+        public double UkupanIznos { get; set; }
         public DateTime DatumKreiranja { get; set; }
+
+        public FiskalniRacun()
+        {
+        }
+
+        public FiskalniRacun(Guid id, TipProdaje tipProdaje, NacinPlacanja nacinPlacanja, Dictionary<Parfem, int> stavke, double ukupanIznos, DateTime datumKreiranja)
+        {
+            Id = id;
+            TipProdaje = tipProdaje;
+            NacinPlacanja = nacinPlacanja;
+            Stavke = stavke;
+            UkupanIznos = ukupanIznos;
+            DatumKreiranja = datumKreiranja;
+        }
     }
 }

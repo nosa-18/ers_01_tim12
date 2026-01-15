@@ -100,7 +100,7 @@ namespace Loger_Bloger
             var proizvodnjaMeni = new ProizvodnjaMeni(proizvodnjaServis);
             var preradaMeni = new PreradaMeni(preradaServis, biljkaRepozitorijum);
             var pakovanjeMeni = new PakovanjeMeni(pakovanjeServis);
-            var prodajaMeni = new ProdajaMeni(prodajaServis,katalogParfemaMeni);
+            var prodajaMeni = new ProdajaMeni(prodajaServis,katalogParfemaMeni, parfemRepozitorijum);
 
             var meni = new OpcijeMeni(prijavljen,prodajaMeni, proizvodnjaMeni,preradaMeni,pakovanjeMeni);
             meni.PrikaziMeni();
