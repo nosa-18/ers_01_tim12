@@ -13,7 +13,8 @@ namespace Domain.Modeli
         public TipProdaje TipProdaje { get; set; }
         public NacinPlacanja NacinPlacanja { get; set; }
 
-        public Dictionary<Parfem, int> Stavke { get; set; } = new();
+        public List<StavkaRacuna> Stavke { get; set; } = new();
+
 
         public double UkupanIznos { get; set; }
         public DateTime DatumKreiranja { get; set; }
@@ -22,7 +23,7 @@ namespace Domain.Modeli
         {
         }
 
-        public FiskalniRacun(Guid id, TipProdaje tipProdaje, NacinPlacanja nacinPlacanja, Dictionary<Parfem, int> stavke, double ukupanIznos, DateTime datumKreiranja)
+        public FiskalniRacun(Guid id, TipProdaje tipProdaje, NacinPlacanja nacinPlacanja, List<StavkaRacuna> stavke, double ukupanIznos, DateTime datumKreiranja)
         {
             Id = id;
             TipProdaje = tipProdaje;

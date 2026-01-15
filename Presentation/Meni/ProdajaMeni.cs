@@ -46,28 +46,48 @@ namespace Presentation.Meni
 
                     case "2":
                         Console.Write("Unesi ID parfema: ");
-                        Guid id = Guid.Parse(Console.ReadLine());
+                        string unosId = Console.ReadLine() ?? "";
 
-                        Console.Write("Unesi količinu: ");
-                        int kolicina = int.Parse(Console.ReadLine());
+                        if (!Guid.TryParse(unosId, out Guid parfemId))
+                        {
+                            Console.WriteLine("Neispravan format ID-a.");
+                            Console.WriteLine("Enter za nastavak...");
+                            Console.ReadLine();
+                            return;
+                        }
+
+                        Console.Write("Unesite količinu: ");
+                        if (!int.TryParse(Console.ReadLine(), out int kolicina) || kolicina <= 0)
+                        {
+                            Console.WriteLine("Neispravna količina.");
+                            Console.WriteLine("Enter za nastavak...");
+                            Console.ReadLine();
+                            return;
+                        }
 
                         try
                         {
                             var tipProdaje = IzaberiTipProdaje();
                             var nacinPlacanja = IzaberiNacinPlacanja();
 
-                            prodajaServis.ProdajParfem(id, kolicina);
+                            prodajaServis.ProdajParfem(parfemId, kolicina);
 
                             var parfem = parfemRepo.SviParfemi()
-                                .FirstOrDefault(p => p.Id == id);
+                                .FirstOrDefault(p => p.Id == parfemId);
 
                             if (parfem == null)
                                 throw new Exception("Parfem sa tim ID-jem ne postoji.");
 
-                            var stavke = new Dictionary<Parfem, int>
-                            {
-                                { parfem, kolicina }
-                            };
+                            var stavke = new List<StavkaRacuna>
+                                {
+                                    new StavkaRacuna
+                                        {
+                                            ParfemId = parfem.Id,
+                                            Kolicina = kolicina,
+                                            CenaPoKomadu = parfem.Cena
+                                          }
+                                 };
+
 
                             var racun = prodajaServis.KreirajFiskalniRacun(
                                 stavke,
@@ -80,6 +100,12 @@ namespace Presentation.Meni
                             Console.WriteLine($"Tip prodaje: {racun.TipProdaje}");
                             Console.WriteLine($"Način plaćanja: {racun.NacinPlacanja}");
                             Console.WriteLine($"Ukupan iznos: {racun.UkupanIznos}");
+                            Console.WriteLine("Stavke:");
+                            foreach (var s in racun.Stavke)
+                            {
+                                Console.WriteLine($"- {s.ParfemId} x{s.Kolicina} = {s.CenaPoKomadu * s.Kolicina}");
+                            }
+
                         }
                         catch (Exception ex)
                         {
@@ -110,7 +136,7 @@ namespace Presentation.Meni
 
             while (true)
             {
-                string unos = Console.ReadLine();
+                string unos = Console.ReadLine() ?? "";
                 if (unos == "1") return TipProdaje.Maloprodaja;
                 if (unos == "2") return TipProdaje.Veleprodaja;
 
@@ -127,7 +153,7 @@ namespace Presentation.Meni
 
             while (true)
             {
-                string unos = Console.ReadLine();
+                string unos = Console.ReadLine() ?? "";
                 if (unos == "1") return NacinPlacanja.Gotovina;
                 if (unos == "2") return NacinPlacanja.Kartica;
                 if (unos == "3") return NacinPlacanja.Online;

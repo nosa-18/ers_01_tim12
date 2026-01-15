@@ -16,16 +16,18 @@ namespace Presentation.Meni
 
         private readonly PakovanjeMeni pakovanjeMeni;
 
+        private readonly FiskalniRacuniMeni fiskalniRacuniMeni;
 
-       
-        public OpcijeMeni(Korisnik korisnik,ProdajaMeni prodajaMeni ,ProizvodnjaMeni proizvodnjaMeni, PreradaMeni preradaMeni, PakovanjeMeni pakovanjeMeni )
+
+        public OpcijeMeni(Korisnik korisnik,ProdajaMeni prodajaMeni ,ProizvodnjaMeni proizvodnjaMeni, PreradaMeni preradaMeni, PakovanjeMeni pakovanjeMeni, FiskalniRacuniMeni fiskalniRacuniMeni)
         {
             this.korisnik = korisnik;
             this.prodajaMeni = prodajaMeni;
             this.proizvodnjaMeni = proizvodnjaMeni;
             this.preradaMeni = preradaMeni;
             this.pakovanjeMeni = pakovanjeMeni;
-           
+            this.fiskalniRacuniMeni = fiskalniRacuniMeni;
+
         }
 
         public void PrikaziMeni()
@@ -74,13 +76,13 @@ namespace Presentation.Meni
                     case "5":
                         if (korisnik.Uloga == TipKorisnika.MenadzerProdaje)
                         {
-                            Console.WriteLine("TODO: pregled svih fiskalnih računa");
+                            fiskalniRacuniMeni.Prikazi();
                         }
                         else
                         {
                             Console.WriteLine("Nemate pravo pristupa ovoj opciji.");
+                            Console.ReadLine();
                         }
-                        Console.ReadLine();
                         break;
 
                     case "0":

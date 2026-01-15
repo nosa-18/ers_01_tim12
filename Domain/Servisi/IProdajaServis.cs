@@ -14,9 +14,11 @@ namespace Domain.Servisi
         bool ProdajParfem(Guid parfemId, int kolicina);
 
         public FiskalniRacun KreirajFiskalniRacun(
-            Dictionary<Parfem, int> stavke,
+            List<StavkaRacuna> stavke,
             TipProdaje tipProdaje,
             NacinPlacanja nacinPlacanja
         );
+
+        IEnumerable<FiskalniRacun> SviFiskalniRacuni();
     }
 }

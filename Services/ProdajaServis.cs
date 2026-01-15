@@ -17,10 +17,13 @@ namespace Services
         private readonly ILoggerServis _logger;
 
 
-        public ProdajaServis(IParfemRepozitorijum repo)
+        public ProdajaServis(IParfemRepozitorijum parfemRepo,IFiskalniRacuniRepozitorijum fiskalniRacunRepo,ILoggerServis logger)
         {
-            _parfemRepo = repo;
+            _parfemRepo = parfemRepo;
+            this.fiskalniRacunRepo = fiskalniRacunRepo;
+            _logger = logger;
         }
+
         public List<Parfem> GetKatalog()
         {
             return _parfemRepo.SviParfemi();
@@ -31,29 +34,39 @@ namespace Services
             var parfem = _parfemRepo.SviParfemi().FirstOrDefault(p => p.Id==parfemId);
 
             if (parfem == null)
+            {
+                _logger.Log(TipEvidencije.ERROR, $"Neuspešna prodaja - parfem ne postoji: {parfemId}");
                 throw new Exception("Parfem ne postoji.");
-
+            }
             if (kolicina <= 0)
+            {
+                _logger.Log(TipEvidencije.ERROR, $"Neuspešna prodaja - nevalidna količina ({kolicina}) za parfem {parfemId}");
                 throw new Exception("Količina mora biti veća od 0.");
-
+            }
             if (parfem.KolicinaNaStanju < kolicina)
+            {
+                _logger.Log(TipEvidencije.ERROR, $"Neuspešna prodaja - nema dovoljno na stanju. Parfem {parfemId}, traženo {kolicina}, stanje {parfem.KolicinaNaStanju}");
                 throw new Exception("Nema dovoljno parfema na stanju.");
-
+            }
             parfem.KolicinaNaStanju -= kolicina;
 
              _parfemRepo.Sacuvaj();
+            _logger.Log(TipEvidencije.INFO, $"Uspešna prodaja - parfem {parfem.Naziv} ({parfem.Id}), količina {kolicina}. Novo stanje: {parfem.KolicinaNaStanju}");
             return true;
         }
 
         public FiskalniRacun KreirajFiskalniRacun(
-            Dictionary<Parfem, int> stavke,
+            List<StavkaRacuna> stavke,
             TipProdaje tipProdaje,
             NacinPlacanja nacinPlacanja)
         {
-            double ukupno = 0;
+            if (stavke == null || !stavke.Any())
+                throw new Exception("Račun mora sadržati bar jednu stavku.");
 
-            foreach (var s in stavke)
-                ukupno += s.Key.Cena * s.Value;
+            if (stavke.Any(s => s.Kolicina <= 0))
+                throw new Exception("Količina u stavkama mora biti veća od 0.");
+
+            double ukupno = stavke.Sum(s => s.CenaPoKomadu * s.Kolicina);
 
             var racun = new FiskalniRacun
             {
@@ -73,6 +86,13 @@ namespace Services
 
             return racun;
         }
+
+        public IEnumerable<FiskalniRacun> SviFiskalniRacuni()
+        {
+            _logger.Log(TipEvidencije.INFO, "Menadžer prodaje je pregledao sve fiskalne račune.");
+            return fiskalniRacunRepo.Svi();
+        }
+
 
     }
 }

@@ -30,12 +30,14 @@ namespace Loger_Bloger
             IParfemRepozitorijum parfemRepozitorijum = new ParfemRepozitorijum(bazaPodataka);
             IAmbalazaRepozitorijum ambalazaRepozitorijum = new AmbalazaRepozitorijum(bazaPodataka);
             ISkladisteRepozitorijum skladisteRepozitorijum = new SkladisteRepozitorijum(bazaPodataka);
-            
+            IFiskalniRacuniRepozitorijum fiskalniRacuniRepo = new FiskalniRacuniRepozitorijum(bazaPodataka);
+
+
 
 
             IProizvodnjaServisi proizvodnjaServis = new ProizvodnjaServisi(biljkaRepozitorijum, loggerServis);
             IPreradaServisi preradaServis = new PreradaServisi(biljkaRepozitorijum, parfemRepozitorijum, loggerServis,proizvodnjaServis);
-            IProdajaServis prodajaServis = new ProdajaServis(parfemRepozitorijum);
+            IProdajaServis prodajaServis = new ProdajaServis(parfemRepozitorijum, fiskalniRacuniRepo, loggerServis);
             IKatalogParfemaServis katalogParfemaServis = new KatalogParfemaServis(parfemRepozitorijum);
             KatalogParfemaMeni katalogParfemaMeni = new KatalogParfemaMeni(katalogParfemaServis);
             //Pocetni podaci
@@ -101,8 +103,10 @@ namespace Loger_Bloger
             var preradaMeni = new PreradaMeni(preradaServis, biljkaRepozitorijum);
             var pakovanjeMeni = new PakovanjeMeni(pakovanjeServis);
             var prodajaMeni = new ProdajaMeni(prodajaServis,katalogParfemaMeni, parfemRepozitorijum);
+            var fiskalniRacuniMeni = new FiskalniRacuniMeni(prodajaServis);
 
-            var meni = new OpcijeMeni(prijavljen,prodajaMeni, proizvodnjaMeni,preradaMeni,pakovanjeMeni);
+
+            var meni = new OpcijeMeni(prijavljen,prodajaMeni, proizvodnjaMeni,preradaMeni,pakovanjeMeni,fiskalniRacuniMeni);
             meni.PrikaziMeni();
 
          
