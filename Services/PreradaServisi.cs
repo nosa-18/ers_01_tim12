@@ -64,7 +64,7 @@ namespace Services
                 _parfemRepo.Sacuvaj();
             }
 
-            biljka.Stanje = StanjeBiljke.Preradjenja;
+            biljka.Stanje = StanjeBiljke.Preradjena;
             _biljkaRepo.Update(biljka);
 
             _logger.Log(TipEvidencije.INFO,$"Biljka {biljka.OpstiNaziv} prerađena u parfem {parfem.Naziv}. Trenutna količina: {parfem.KolicinaNaStanju}"

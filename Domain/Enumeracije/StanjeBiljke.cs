@@ -10,6 +10,6 @@ namespace Domain.Enumeracije
     {
         Posadjena,
         Ubrana,
-        Preradjenja
+        Preradjena
     }
 }

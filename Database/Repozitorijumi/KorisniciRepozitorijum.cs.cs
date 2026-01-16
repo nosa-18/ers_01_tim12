@@ -15,7 +15,6 @@ namespace Database.Repozitorijumi
 
         public Korisnik DodajKorisnika(Korisnik korisnik)
         {
-            korisnik.Id = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             bazaPodataka.Tabele.Korisnici.Add(korisnik);
             bazaPodataka.SacuvajPromene();
             return korisnik;
