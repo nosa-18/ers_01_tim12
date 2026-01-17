@@ -2,20 +2,15 @@
 using Domain.Modeli;
 using Domain.Repozitorijumi;
 using Domain.Servisi;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Presentation.Meni
 {
     public class PreradaMeni
     {
-        private readonly IPreradaServisi _preradaServis;
+        private readonly IPreradaServis _preradaServis;
         private readonly IBiljkaRepozitorijum _biljkaRepo;
 
-        public PreradaMeni(IPreradaServisi preradaServis, IBiljkaRepozitorijum biljkaRepo)
+        public PreradaMeni(IPreradaServis preradaServis, IBiljkaRepozitorijum biljkaRepo)
         {
             _preradaServis = preradaServis;
             _biljkaRepo = biljkaRepo;
@@ -26,12 +21,15 @@ namespace Presentation.Meni
             Console.Clear();
             Console.WriteLine("===== PRERADA BILJAKA U PARFEME =====");
 
-            var ubranaBiljke = _biljkaRepo.GetAll().Where(b => b.Stanje == StanjeBiljke.Ubrana).ToList();
+            var ubranaBiljke = _biljkaRepo
+                .GetAll()
+                .Where(b => b.Stanje == StanjeBiljke.Ubrana)
+                .ToList();
 
             if (!ubranaBiljke.Any())
             {
                 Console.WriteLine("Nema ubranih biljaka za preradu.");
-                Console.ReadLine();
+                Pauza();
                 return;
             }
 
@@ -46,17 +44,15 @@ namespace Presentation.Meni
 
             if (!Guid.TryParse(unosId.Trim(), out Guid biljkaId))
             {
-                Console.WriteLine("Neispravan format ID-a (GUID). Pokušajte ponovo.");
-                Console.WriteLine("Enter za nastavak...");
-                Console.ReadLine();
+                Console.WriteLine("Neispravan format ID-a.");
+                Pauza();
                 return;
             }
 
             if (!ubranaBiljke.Any(b => b.Id == biljkaId))
             {
                 Console.WriteLine("Ne postoji ubrana biljka sa tim ID-om.");
-                Console.WriteLine("Enter za nastavak...");
-                Console.ReadLine();
+                Pauza();
                 return;
             }
 
@@ -66,26 +62,31 @@ namespace Presentation.Meni
             Console.Write("Izbor: ");
 
             string izbor = Console.ReadLine() ?? "";
+            TipParfema tip = izbor == "2"
+                ? TipParfema.KolonjskaVoda
+                : TipParfema.Parfem;
 
-            TipParfema tip = izbor == "2" ? TipParfema.KolonjskaVoda : TipParfema.Parfem;
+            var parfem = _preradaServis.PreradiBiljkuUParfem(biljkaId, tip);
 
-            try
+            if (parfem.Id == Guid.Empty)
             {
-                var parfem = _preradaServis.PreradiBiljkuUParfem(biljkaId, tip);
-
+                Console.WriteLine("Prerada nije uspela.");
+            }
+            else
+            {
                 Console.WriteLine("\nPrerada uspešna!");
                 Console.WriteLine($"Naziv: {parfem.Naziv}");
                 Console.WriteLine($"Tip: {parfem.Tip}");
-                Console.WriteLine($"Serijski broj: {parfem.SerijskiBroj}");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Greška: {ex.Message}");
             }
 
-            Console.ReadLine();
+            Pauza();
         }
 
-
+        private void Pauza()
+        {
+            Console.WriteLine();
+            Console.WriteLine("Pritisnite Enter za nastavak...");
+            Console.ReadLine();
+        }
     }
 }

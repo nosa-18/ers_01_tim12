@@ -11,6 +11,8 @@ namespace Database.BazaPodataka
             Tabele = new TabeleBazaPodataka();
         }
 
-        public void SacuvajPromene() {}
+        public bool SacuvajPromene() {
+            return true;
+        }
     }
 }

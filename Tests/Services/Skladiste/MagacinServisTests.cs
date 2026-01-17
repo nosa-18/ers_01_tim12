@@ -3,7 +3,6 @@ using Domain.Modeli;
 using NUnit.Framework;
 using Services.Skladiste;
 using System;
-using System.Collections.Generic;
 
 namespace Tests.Services.Skladiste
 {
@@ -19,7 +18,7 @@ namespace Tests.Services.Skladiste
         }
 
         [Test]
-        public void PrimiAmbalazu_DodajeAmbalazuISetujeStatus()
+        public void PrimiAmbalazu_SetujeStatusNaPoslata()
         {
             var ambalaza = new Ambalaza
             {
@@ -33,7 +32,7 @@ namespace Tests.Services.Skladiste
         }
 
         [Test]
-        public void PosaljiAmbalaze_VracaUvekJednuAmbalazu()
+        public void PosaljiAmbalaze_UvekVracaJednuAmbalazu()
         {
             _servis.PrimiAmbalazu(new Ambalaza { Id = Guid.NewGuid() });
             _servis.PrimiAmbalazu(new Ambalaza { Id = Guid.NewGuid() });
@@ -41,21 +40,22 @@ namespace Tests.Services.Skladiste
 
             var rezultat = _servis.PosaljiAmbalaze(5);
 
+            Assert.That(rezultat, Is.Not.Null);
             Assert.That(rezultat.Count, Is.EqualTo(1));
         }
 
         [Test]
-        public void PosaljiAmbalaze_NakonSlanja_AmbalazaSeUklanja()
+        public void PosaljiAmbalaze_NakonSlanja_AmbalazaSeUklanjaIzMagacina()
         {
             var ambalaza = new Ambalaza { Id = Guid.NewGuid() };
 
             _servis.PrimiAmbalazu(ambalaza);
 
-            var rezultat1 = _servis.PosaljiAmbalaze(1);
-            var rezultat2 = _servis.PosaljiAmbalaze(1);
+            var prva = _servis.PosaljiAmbalaze(1);
+            var druga = _servis.PosaljiAmbalaze(1);
 
-            Assert.That(rezultat1.Count, Is.EqualTo(1));
-            Assert.That(rezultat2.Count, Is.EqualTo(0));
+            Assert.That(prva.Count, Is.EqualTo(1));
+            Assert.That(druga.Count, Is.EqualTo(0));
         }
 
         [Test]
@@ -63,6 +63,7 @@ namespace Tests.Services.Skladiste
         {
             var rezultat = _servis.PosaljiAmbalaze(1);
 
+            Assert.That(rezultat, Is.Not.Null);
             Assert.That(rezultat.Count, Is.EqualTo(0));
         }
 

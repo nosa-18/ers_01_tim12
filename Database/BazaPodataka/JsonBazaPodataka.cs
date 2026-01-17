@@ -1,39 +1,59 @@
-﻿using System.Text.Json;
-using Domain.BazaPodataka;
+﻿using Domain.BazaPodataka;
+using Newtonsoft.Json;
 
-namespace Database
+namespace Database.BazaPodataka
 {
     public class JsonBazaPodataka : IBazaPodataka
     {
-        private static readonly string Putanja =
-            Path.Combine(AppContext.BaseDirectory, "baza.json");
+        public TabeleBazaPodataka Tabele { get; set; }
 
-        public TabeleBazaPodataka Tabele { get; private set; }
+        private const string Putanja = "baza.json";
 
         public JsonBazaPodataka()
         {
-
-            if (File.Exists(Putanja))
+            try
             {
-                string json = File.ReadAllText(Putanja);
-                Tabele = JsonSerializer.Deserialize<TabeleBazaPodataka>(json)
-                         ?? new TabeleBazaPodataka();
+                if (File.Exists(Putanja))
+                {
+                    using StreamReader sr = new(Putanja);
+                    string json = sr.ReadToEnd();
+
+                    Tabele = JsonConvert.DeserializeObject<TabeleBazaPodataka>(json)
+                             ?? new TabeleBazaPodataka();
+                }
+                else
+                {
+                    Tabele = new TabeleBazaPodataka();
+                    SacuvajPromene();
+                }
             }
-            else
+            catch
             {
                 Tabele = new TabeleBazaPodataka();
-                SacuvajPromene();
             }
         }
 
-        public void SacuvajPromene()
+        public bool SacuvajPromene()
         {
-            string json = JsonSerializer.Serialize(
-                Tabele,
-                new JsonSerializerOptions { WriteIndented = true }
-            );
+            try
+            {
+                string json = JsonConvert.SerializeObject(
+                    Tabele,
+                    new JsonSerializerSettings
+                    {
+                        ReferenceLoopHandling = ReferenceLoopHandling.Ignore,
+                        Formatting = Formatting.Indented
+                    });
 
-            File.WriteAllText(Putanja, json);
+                using StreamWriter sw = new(Putanja);
+                sw.Write(json);
+
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 }

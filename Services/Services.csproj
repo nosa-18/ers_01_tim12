@@ -8,12 +8,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Domain\Domain.csproj" />
+    <Compile Remove="Authentifikacija\**" />
+    <EmbeddedResource Remove="Authentifikacija\**" />
+    <None Remove="Authentifikacija\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Authentifikacija\" />
-    <Folder Include="LoggerServisi\" />
+    <ProjectReference Include="..\Domain\Domain.csproj" />
   </ItemGroup>
 
 </Project>

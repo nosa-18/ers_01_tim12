@@ -12,5 +12,12 @@ namespace Domain.Modeli
         public int Kolicina { get; set; }
         public double CenaPoKomadu { get; set; }   
         public double Ukupno => CenaPoKomadu * Kolicina;
+        public StavkaRacuna() {}
+        public StavkaRacuna(Guid parfemId, int kolicina, double cenaPoKomadu)
+        {
+            ParfemId = parfemId;
+            Kolicina = kolicina;
+            CenaPoKomadu = cenaPoKomadu;
+        }
     }
 }

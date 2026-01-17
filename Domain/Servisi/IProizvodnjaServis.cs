@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Services
 {
-    public interface IProizvodnjaServisi
+    public interface IProizvodnjaServis
     {
         Biljka ZasadiNovuBiljku(
             string naziv,
@@ -21,11 +21,7 @@ namespace Services
 
         List<Biljka> GetSveBiljke();
 
-        Parfem PreradiBiljkuUParfem(
-        Guid biljkaId,
-        string nazivParfema,
-        double jacinaMirisa
-        );
+        
         bool PromijeniJacinuAromaticnihUlja(Guid biljkaId, double procenat);
 
         bool UberiBiljku(Guid biljkaId);

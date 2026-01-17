@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Domain.Enumeracije;
+﻿using Domain.Enumeracije;
 using Domain.Servisi;
 
 namespace Presentation.Meni
@@ -59,7 +54,7 @@ namespace Presentation.Meni
             Console.Write("Unesite tip parfema (Parfem / KolonjskaVoda): ");
             string tipStr = Console.ReadLine() ?? "";
 
-            if (!Enum.TryParse<TipParfema>(tipStr, true, out TipParfema tip))
+            if (!Enum.TryParse(tipStr, true, out TipParfema tip))
             {
                 Console.WriteLine("Neispravan tip parfema.");
                 Pauza();
@@ -74,15 +69,16 @@ namespace Presentation.Meni
                 return;
             }
 
-            try
+            var ambalaza = _pakovanjeServis.SpakujParfeme(tip, kolicina);
+
+            if (ambalaza.Id == Guid.Empty)
             {
-                var ambalaza = _pakovanjeServis.SpakujParfeme(tip, kolicina);
-                Console.WriteLine($"Parfemi su uspešno spakovani.");
-                Console.WriteLine($"ID ambalaže: {ambalaza.Id}");
+                Console.WriteLine("Pakovanje nije uspelo. Proverite dostupnost parfema.");
             }
-            catch (Exception ex)
+            else
             {
-                Console.WriteLine($"Greška: {ex.Message}");
+                Console.WriteLine("Parfemi su uspešno spakovani.");
+                Console.WriteLine($"ID ambalaže: {ambalaza.Id}");
             }
 
             Pauza();
@@ -93,16 +89,15 @@ namespace Presentation.Meni
             Console.Clear();
             Console.WriteLine("=== SLANJE AMBALAŽE U SKLADIŠTE ===");
 
-            try
-            {
-                
-                var ambalaza = _pakovanjeServis.PoslajiAmbalazuUSkladiste();
+            var ambalaza = _pakovanjeServis.PosaljiAmbalazuUSkladiste();
 
-                Console.WriteLine($"Ambalaža {ambalaza.Id} je uspešno poslata u skladište.");
-            }
-            catch (Exception ex)
+            if (ambalaza.Id == Guid.Empty)
             {
-                Console.WriteLine($"Greška: {ex.Message}");
+                Console.WriteLine("Nema spakovane ambalaže za slanje.");
+            }
+            else
+            {
+                Console.WriteLine($"Ambalaža {ambalaza.Id} je uspešno poslata u skladište.");
             }
 
             Pauza();
@@ -116,4 +111,3 @@ namespace Presentation.Meni
         }
     }
 }
-

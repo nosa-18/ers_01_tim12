@@ -1,7 +1,6 @@
 ﻿using Domain.Enumeracije;
-using Domain.Servisi;
 using NUnit.Framework;
-using Services;
+using Services.LoggerServisi;
 using System.IO;
 
 namespace Tests.Services
@@ -10,43 +9,37 @@ namespace Tests.Services
     public class LoggerServisTests
     {
         private LoggerServis _logger;
-        private string _putanjaFajla = "log.txt";
+        private readonly string _putanjaFajla = "log.txt";
 
         [SetUp]
         public void Setup()
         {
-            _logger = new LoggerServis();
-
-            // Ako log fajl postoji, obriši ga pre testa
             if (File.Exists(_putanjaFajla))
-            {
                 File.Delete(_putanjaFajla);
-            }
+
+            _logger = new LoggerServis();
         }
 
         [Test]
         public void Log_IspravanUnos_VracaTrueIUpisujeUFajl()
         {
-            string poruka = "Test log poruka";
-            TipEvidencije tip = TipEvidencije.INFO;
-
-            bool rezultat = _logger.Log(tip, poruka);
+            bool rezultat = _logger.Log(TipEvidencije.INFO, "Test log poruka");
 
             Assert.That(rezultat, Is.True);
             Assert.That(File.Exists(_putanjaFajla), Is.True);
 
             string sadrzaj = File.ReadAllText(_putanjaFajla);
-            Assert.That(sadrzaj, Does.Contain(poruka));
-            Assert.That(sadrzaj, Does.Contain(tip.ToString()));
+            Assert.That(sadrzaj, Does.Contain("Test log poruka"));
+            Assert.That(sadrzaj, Does.Contain("INFO"));
         }
 
         [Test]
         public void EvidentirajDogadjaj_IspravanUnos_VracaTrue()
         {
-            string poruka = "Evidencija događaja";
-            TipEvidencije tip = TipEvidencije.WARNING;
-
-            bool rezultat = _logger.EvidentirajDogadjaj(tip, poruka);
+            bool rezultat = _logger.EvidentirajDogadjaj(
+                TipEvidencije.WARNING,
+                "Evidencija događaja"
+            );
 
             Assert.That(rezultat, Is.True);
             Assert.That(File.Exists(_putanjaFajla), Is.True);
@@ -70,11 +63,8 @@ namespace Tests.Services
         [TearDown]
         public void TearDown()
         {
-            // Čišćenje nakon testa
             if (File.Exists(_putanjaFajla))
-            {
                 File.Delete(_putanjaFajla);
-            }
         }
     }
 }

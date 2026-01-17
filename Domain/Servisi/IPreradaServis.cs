@@ -8,8 +8,13 @@ using Domain.Modeli;
 
 namespace Domain.Servisi
 {
-    public interface IPreradaServisi
+    public interface IPreradaServis
     {
         Parfem PreradiBiljkuUParfem(Guid biljdaId, TipParfema tip);
+        Parfem PreradiBiljkuUParfem(
+        Guid biljkaId,
+        string nazivParfema,
+        double jacinaMirisa
+        );
     }
 }

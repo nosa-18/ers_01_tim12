@@ -10,9 +10,9 @@ namespace Presentation.Meni
 {
     public class ProizvodnjaMeni
     {
-        private readonly IProizvodnjaServisi _proizvodnjaServis;
+        private readonly IProizvodnjaServis _proizvodnjaServis;
 
-        public ProizvodnjaMeni(IProizvodnjaServisi proizvodnjaServis)
+        public ProizvodnjaMeni(IProizvodnjaServis proizvodnjaServis)
         {
             _proizvodnjaServis = proizvodnjaServis;
         }

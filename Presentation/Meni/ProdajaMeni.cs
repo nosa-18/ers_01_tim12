@@ -2,12 +2,6 @@
 using Domain.Modeli;
 using Domain.Repozitorijumi;
 using Domain.Servisi;
-using Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Presentation.Meni
 {
@@ -17,12 +11,16 @@ namespace Presentation.Meni
         private readonly KatalogParfemaMeni katalogParfemaMeni;
         private readonly IParfemRepozitorijum parfemRepo;
 
-        public ProdajaMeni(IProdajaServis prodajaServis,KatalogParfemaMeni katalogParfemaMeni, IParfemRepozitorijum parfemRepo)
+        public ProdajaMeni(
+            IProdajaServis prodajaServis,
+            KatalogParfemaMeni katalogParfemaMeni,
+            IParfemRepozitorijum parfemRepo)
         {
             this.prodajaServis = prodajaServis;
-            this.katalogParfemaMeni=katalogParfemaMeni;
-            this.parfemRepo=parfemRepo;
+            this.katalogParfemaMeni = katalogParfemaMeni;
+            this.parfemRepo = parfemRepo;
         }
+
         public void PrikaziMeni()
         {
             bool izlaz = false;
@@ -45,74 +43,7 @@ namespace Presentation.Meni
                         break;
 
                     case "2":
-                        Console.Write("Unesi ID parfema: ");
-                        string unosId = Console.ReadLine() ?? "";
-
-                        if (!Guid.TryParse(unosId, out Guid parfemId))
-                        {
-                            Console.WriteLine("Neispravan format ID-a.");
-                            Console.WriteLine("Enter za nastavak...");
-                            Console.ReadLine();
-                            return;
-                        }
-
-                        Console.Write("Unesite količinu: ");
-                        if (!int.TryParse(Console.ReadLine(), out int kolicina) || kolicina <= 0)
-                        {
-                            Console.WriteLine("Neispravna količina.");
-                            Console.WriteLine("Enter za nastavak...");
-                            Console.ReadLine();
-                            return;
-                        }
-
-                        try
-                        {
-                            var tipProdaje = IzaberiTipProdaje();
-                            var nacinPlacanja = IzaberiNacinPlacanja();
-
-                            prodajaServis.ProdajParfem(parfemId, kolicina);
-
-                            var parfem = parfemRepo.SviParfemi()
-                                .FirstOrDefault(p => p.Id == parfemId);
-
-                            if (parfem == null)
-                                throw new Exception("Parfem sa tim ID-jem ne postoji.");
-
-                            var stavke = new List<StavkaRacuna>
-                                {
-                                    new StavkaRacuna
-                                        {
-                                            ParfemId = parfem.Id,
-                                            Kolicina = kolicina,
-                                            CenaPoKomadu = parfem.Cena
-                                          }
-                                 };
-
-
-                            var racun = prodajaServis.KreirajFiskalniRacun(
-                                stavke,
-                                tipProdaje,
-                                nacinPlacanja
-                            );
-
-                            Console.WriteLine("Prodaja uspešno izvršena.");
-                            Console.WriteLine("=== FISKALNI RAČUN ===");
-                            Console.WriteLine($"Tip prodaje: {racun.TipProdaje}");
-                            Console.WriteLine($"Način plaćanja: {racun.NacinPlacanja}");
-                            Console.WriteLine($"Ukupan iznos: {racun.UkupanIznos}");
-                            Console.WriteLine("Stavke:");
-                            foreach (var s in racun.Stavke)
-                            {
-                                Console.WriteLine($"- {s.ParfemId} x{s.Kolicina} = {s.CenaPoKomadu * s.Kolicina}");
-                            }
-
-                        }
-                        catch (Exception ex)
-                        {
-                            Console.WriteLine(ex.Message);
-                        }
-                        Console.WriteLine("ENTER za nastavak");
-                        Console.ReadLine();
+                        Prodaja();
                         break;
 
                     case "0":
@@ -121,11 +52,91 @@ namespace Presentation.Meni
 
                     default:
                         Console.WriteLine("Pogrešan izbor.");
-                        Console.ReadLine();
+                        Pauza();
                         break;
                 }
             }
+        }
 
+        private void Prodaja()
+        {
+            Console.Write("Unesi ID parfema: ");
+            string unosId = Console.ReadLine() ?? "";
+
+            if (!Guid.TryParse(unosId, out Guid parfemId))
+            {
+                Console.WriteLine("Neispravan format ID-a.");
+                Pauza();
+                return;
+            }
+
+            Console.Write("Unesite količinu: ");
+            if (!int.TryParse(Console.ReadLine(), out int kolicina) || kolicina <= 0)
+            {
+                Console.WriteLine("Neispravna količina.");
+                Pauza();
+                return;
+            }
+
+            var tipProdaje = IzaberiTipProdaje();
+            var nacinPlacanja = IzaberiNacinPlacanja();
+
+            bool uspesno = prodajaServis.ProdajParfem(parfemId, kolicina);
+
+            if (!uspesno)
+            {
+                Console.WriteLine("Prodaja nije uspela.");
+                Pauza();
+                return;
+            }
+
+            var parfem = parfemRepo.SviParfemi()
+                .FirstOrDefault(p => p.Id == parfemId);
+
+            if (parfem == null)
+            {
+                Console.WriteLine("Parfem ne postoji.");
+                Pauza();
+                return;
+            }
+
+            var stavke = new List<StavkaRacuna>
+            {
+                new StavkaRacuna(
+                    parfem.Id,
+                    kolicina,
+                    parfem.Cena
+                )
+            };
+
+            var racun = prodajaServis.KreirajFiskalniRacun(
+                stavke,
+                tipProdaje,
+                nacinPlacanja
+            );
+
+            if (racun.UkupanIznos <= 0)
+            {
+                Console.WriteLine("Greška prilikom kreiranja fiskalnog računa.");
+                Pauza();
+                return;
+            }
+
+            Console.WriteLine("Prodaja uspešno izvršena.");
+            Console.WriteLine("=== FISKALNI RAČUN ===");
+            Console.WriteLine($"Tip prodaje: {racun.TipProdaje}");
+            Console.WriteLine($"Način plaćanja: {racun.NacinPlacanja}");
+            Console.WriteLine($"Ukupan iznos: {racun.UkupanIznos}");
+
+            Console.WriteLine("Stavke:");
+            foreach (var s in racun.Stavke)
+            {
+                Console.WriteLine(
+                    $"- {s.ParfemId} x{s.Kolicina} = {s.CenaPoKomadu * s.Kolicina}"
+                );
+            }
+
+            Pauza();
         }
 
         private TipProdaje IzaberiTipProdaje()
@@ -139,7 +150,6 @@ namespace Presentation.Meni
                 string unos = Console.ReadLine() ?? "";
                 if (unos == "1") return TipProdaje.Maloprodaja;
                 if (unos == "2") return TipProdaje.Veleprodaja;
-
                 Console.WriteLine("Pogrešan unos, pokušajte ponovo:");
             }
         }
@@ -157,10 +167,15 @@ namespace Presentation.Meni
                 if (unos == "1") return NacinPlacanja.Gotovina;
                 if (unos == "2") return NacinPlacanja.Kartica;
                 if (unos == "3") return NacinPlacanja.Online;
-
                 Console.WriteLine("Pogrešan unos, pokušajte ponovo:");
             }
         }
+
+        private void Pauza()
+        {
+            Console.WriteLine();
+            Console.WriteLine("Pritisnite Enter za nastavak...");
+            Console.ReadLine();
+        }
     }
 }
-

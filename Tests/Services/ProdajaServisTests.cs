@@ -4,7 +4,7 @@ using Domain.Repozitorijumi;
 using Domain.Servisi;
 using Moq;
 using NUnit.Framework;
-using Services;
+using Services.ProdajaServisi;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -57,17 +57,22 @@ namespace Tests.Services
         #region ProdajParfem
 
         [Test]
-        public void ProdajParfem_ParfemNePostoji_BacaIzuzetak()
+        public void ProdajParfem_ParfemNePostoji_VracaFalse()
         {
             _parfemRepo.Setup(x => x.SviParfemi()).Returns(new List<Parfem>());
 
-            Assert.Throws<Exception>(() =>
-                _prodajaServis.ProdajParfem(Guid.NewGuid(), 1)
+            var rezultat = _prodajaServis.ProdajParfem(Guid.NewGuid(), 1);
+
+            Assert.That(rezultat, Is.False);
+
+            _logger.Verify(
+                x => x.EvidentirajDogadjaj(TipEvidencije.ERROR, It.IsAny<string>()),
+                Times.Once
             );
         }
 
         [Test]
-        public void ProdajParfem_NevalidnaKolicina_BacaIzuzetak()
+        public void ProdajParfem_NevalidnaKolicina_VracaFalse()
         {
             var parfem = new Parfem
             {
@@ -77,13 +82,13 @@ namespace Tests.Services
 
             _parfemRepo.Setup(x => x.SviParfemi()).Returns(new List<Parfem> { parfem });
 
-            Assert.Throws<Exception>(() =>
-                _prodajaServis.ProdajParfem(parfem.Id, 0)
-            );
+            var rezultat = _prodajaServis.ProdajParfem(parfem.Id, 0);
+
+            Assert.That(rezultat, Is.False);
         }
 
         [Test]
-        public void ProdajParfem_NemaDovoljnoNaStanju_BacaIzuzetak()
+        public void ProdajParfem_NemaDovoljnoNaStanju_VracaFalse()
         {
             var parfem = new Parfem
             {
@@ -93,9 +98,9 @@ namespace Tests.Services
 
             _parfemRepo.Setup(x => x.SviParfemi()).Returns(new List<Parfem> { parfem });
 
-            Assert.Throws<Exception>(() =>
-                _prodajaServis.ProdajParfem(parfem.Id, 5)
-            );
+            var rezultat = _prodajaServis.ProdajParfem(parfem.Id, 5);
+
+            Assert.That(rezultat, Is.False);
         }
 
         [Test]
@@ -117,7 +122,7 @@ namespace Tests.Services
 
             _parfemRepo.Verify(x => x.Sacuvaj(), Times.Once);
             _logger.Verify(
-                x => x.Log(TipEvidencije.INFO, It.IsAny<string>()),
+                x => x.EvidentirajDogadjaj(TipEvidencije.INFO, It.IsAny<string>()),
                 Times.Once
             );
         }
@@ -127,32 +132,33 @@ namespace Tests.Services
         #region KreirajFiskalniRacun
 
         [Test]
-        public void KreirajFiskalniRacun_PrazneStavke_BacaIzuzetak()
+        public void KreirajFiskalniRacun_PrazneStavke_VracaPrazanRacun()
         {
-            Assert.Throws<Exception>(() =>
-                _prodajaServis.KreirajFiskalniRacun(
-                    new List<StavkaRacuna>(),
-                    TipProdaje.Maloprodaja,
-                    NacinPlacanja.Gotovina
-                )
+            var racun = _prodajaServis.KreirajFiskalniRacun(
+                new List<StavkaRacuna>(),
+                TipProdaje.Maloprodaja,
+                NacinPlacanja.Gotovina
             );
+
+            Assert.That(racun.Stavke, Is.Empty);
+            Assert.That(racun.UkupanIznos, Is.EqualTo(0));
         }
 
         [Test]
-        public void KreirajFiskalniRacun_NevalidnaKolicina_BacaIzuzetak()
+        public void KreirajFiskalniRacun_NevalidnaKolicina_VracaPrazanRacun()
         {
             var stavke = new List<StavkaRacuna>
             {
                 new StavkaRacuna { Kolicina = 0, CenaPoKomadu = 100 }
             };
 
-            Assert.Throws<Exception>(() =>
-                _prodajaServis.KreirajFiskalniRacun(
-                    stavke,
-                    TipProdaje.Maloprodaja,
-                    NacinPlacanja.Kartica
-                )
+            var racun = _prodajaServis.KreirajFiskalniRacun(
+                stavke,
+                TipProdaje.Maloprodaja,
+                NacinPlacanja.Kartica
             );
+
+            Assert.That(racun.Stavke, Is.Empty);
         }
 
         [Test]
@@ -178,7 +184,7 @@ namespace Tests.Services
             );
 
             _logger.Verify(
-                x => x.Log(TipEvidencije.INFO, It.IsAny<string>()),
+                x => x.EvidentirajDogadjaj(TipEvidencije.INFO, It.IsAny<string>()),
                 Times.Once
             );
         }
@@ -203,23 +209,11 @@ namespace Tests.Services
             Assert.That(rezultat.Count(), Is.EqualTo(2));
 
             _logger.Verify(
-                x => x.Log(
-                    TipEvidencije.INFO,
-                    It.IsAny<string>()
-                ),
+                x => x.EvidentirajDogadjaj(TipEvidencije.INFO, It.IsAny<string>()),
                 Times.Once
             );
         }
 
         #endregion
-
-        [TearDown]
-        public void TearDown()
-        {
-            _parfemRepo = null;
-            _racunRepo = null;
-            _logger = null;
-            _prodajaServis = null;
-        }
     }
 }

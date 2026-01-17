@@ -11,6 +11,14 @@ using Presentation.Meni;
 using Services;
 using Services.AutenftikacioniServisi;
 using Services.Skladiste;
+using Services.LoggerServisi;
+using Services.PreradaServisi;
+using Services.PakovanjeServisi;
+using Services.ProdajaServisi;
+using Services.KatalogParfemaServisi;
+using Services.ProizvodnjaServisi;
+
+
 
 namespace Loger_Bloger
 {
@@ -24,7 +32,6 @@ namespace Loger_Bloger
 
             // Repozitorijumi
             IKorisniciRepozitorijum korisniciRepozitorijum = new KorisniciRepozitorijum(bazaPodataka);
-            ILoggerServis loggerServis = new LoggerServis();
 
             IBiljkaRepozitorijum biljkaRepozitorijum = new BiljkaRepozitorijum(bazaPodataka);
             IParfemRepozitorijum parfemRepozitorijum = new ParfemRepozitorijum(bazaPodataka);
@@ -34,11 +41,11 @@ namespace Loger_Bloger
 
 
 
-
-            IProizvodnjaServisi proizvodnjaServis = new ProizvodnjaServisi(biljkaRepozitorijum, loggerServis);
-            IPreradaServisi preradaServis = new PreradaServisi(biljkaRepozitorijum, parfemRepozitorijum, loggerServis,proizvodnjaServis);
+            ILoggerServis loggerServis = new LoggerServis();
+            IProizvodnjaServis proizvodnjaServis = new ProizvodnjaServis(biljkaRepozitorijum, loggerServis);
+            IPreradaServis preradaServis = new PreradaServis(biljkaRepozitorijum, parfemRepozitorijum, loggerServis,proizvodnjaServis);
             IProdajaServis prodajaServis = new ProdajaServis(parfemRepozitorijum, fiskalniRacuniRepo, loggerServis);
-            IKatalogParfemaServis katalogParfemaServis = new KatalogParfemaServis(parfemRepozitorijum);
+            IKatalogParfemaServis katalogParfemaServis = new KatalogParfemaServis(parfemRepozitorijum, loggerServis);
             KatalogParfemaMeni katalogParfemaMeni = new KatalogParfemaMeni(katalogParfemaServis);
             //Pocetni podaci
             var pocetni = new PocetniPodaci(korisniciRepozitorijum, skladisteRepozitorijum, biljkaRepozitorijum, loggerServis);
@@ -89,11 +96,11 @@ namespace Loger_Bloger
 
             if (prijavljen.Uloga == TipKorisnika.MenadzerProdaje)
             {
-                skladisteServis = new DistribucioniCentarServis();
+                skladisteServis = new DistribucioniCentarServis(loggerServis);
             }
             else
             {
-                skladisteServis = new MagacinServis();
+                skladisteServis = new MagacinServis(loggerServis);
             }
 
             IPakovanjeServis pakovanjeServis = new PakovanjeServis(parfemRepozitorijum, ambalazaRepozitorijum, loggerServis, skladisteServis);

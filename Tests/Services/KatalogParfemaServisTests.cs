@@ -2,7 +2,7 @@
 using Domain.Repozitorijumi;
 using Moq;
 using NUnit.Framework;
-using Services;
+using Services.KatalogParfemaServisi;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,7 +19,7 @@ namespace Tests.Services
         public void Setup()
         {
             _parfemRepo = new Mock<IParfemRepozitorijum>();
-            _katalogServis = new KatalogParfemaServis(_parfemRepo.Object);
+            _katalogServis = new KatalogParfemaServis();
         }
 
         [Test]
@@ -36,6 +36,7 @@ namespace Tests.Services
 
             var rezultat = _katalogServis.PrikaziKatalog();
 
+            Assert.That(rezultat, Is.Not.Null);
             Assert.That(rezultat.Count, Is.EqualTo(2));
             Assert.That(rezultat.All(p => p.KolicinaNaStanju > 0), Is.True);
         }
@@ -58,7 +59,7 @@ namespace Tests.Services
         }
 
         [Test]
-        public void PrikaziKatalog_RepozitorijumJePozvan()
+        public void PrikaziKatalog_PozivaRepozitorijumTacnoJednom()
         {
             _parfemRepo.Setup(x => x.SviParfemi()).Returns(new List<Parfem>());
 

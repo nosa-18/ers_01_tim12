@@ -4,7 +4,7 @@ using Domain.Repozitorijumi;
 using Domain.Servisi;
 using Moq;
 using NUnit.Framework;
-using Services;
+using Services.ProizvodnjaServisi;
 using System;
 using System.Collections.Generic;
 
@@ -15,7 +15,7 @@ namespace Tests.Services
     {
         private Mock<IBiljkaRepozitorijum> _biljkaRepo;
         private Mock<ILoggerServis> _logger;
-        private ProizvodnjaServisi _proizvodnjaServis;
+        private ProizvodnjaServis _proizvodnjaServis;
 
         [SetUp]
         public void Setup()
@@ -23,7 +23,7 @@ namespace Tests.Services
             _biljkaRepo = new Mock<IBiljkaRepozitorijum>();
             _logger = new Mock<ILoggerServis>();
 
-            _proizvodnjaServis = new ProizvodnjaServisi(
+            _proizvodnjaServis = new ProizvodnjaServis(
                 _biljkaRepo.Object,
                 _logger.Object
             );
@@ -52,7 +52,7 @@ namespace Tests.Services
             );
 
             _logger.Verify(
-                x => x.Log(TipEvidencije.INFO, It.IsAny<string>()),
+                x => x.EvidentirajDogadjaj(TipEvidencije.INFO, It.IsAny<string>()),
                 Times.Once
             );
         }
@@ -82,14 +82,15 @@ namespace Tests.Services
         #region PromijeniJacinuAromaticnihUlja
 
         [Test]
-        public void PromijeniJacinuAromaticnihUlja_BiljkaNePostoji_BacaIzuzetak()
+        public void PromijeniJacinuAromaticnihUlja_BiljkaNePostoji_VracaFalse()
         {
             _biljkaRepo.Setup(x => x.GetById(It.IsAny<Guid>()))
                 .Returns((Biljka)null);
 
-            Assert.Throws<Exception>(() =>
-                _proizvodnjaServis.PromijeniJacinuAromaticnihUlja(Guid.NewGuid(), 20)
-            );
+            var rezultat = _proizvodnjaServis
+                .PromijeniJacinuAromaticnihUlja(Guid.NewGuid(), 20);
+
+            Assert.That(rezultat, Is.False);
         }
 
         [Test]
@@ -104,13 +105,17 @@ namespace Tests.Services
 
             _biljkaRepo.Setup(x => x.GetById(biljka.Id)).Returns(biljka);
 
-            var rezultat = _proizvodnjaServis.PromijeniJacinuAromaticnihUlja(biljka.Id, 20);
+            var rezultat = _proizvodnjaServis
+                .PromijeniJacinuAromaticnihUlja(biljka.Id, 20);
 
             Assert.That(rezultat, Is.True);
             Assert.That(biljka.JacinaAromaticnihUlja, Is.GreaterThan(3.0));
 
             _biljkaRepo.Verify(x => x.Update(biljka), Times.Once);
-            _logger.Verify(x => x.Log(TipEvidencije.INFO, It.IsAny<string>()), Times.Once);
+            _logger.Verify(
+                x => x.EvidentirajDogadjaj(TipEvidencije.INFO, It.IsAny<string>()),
+                Times.Once
+            );
         }
 
         [Test]
@@ -194,17 +199,12 @@ namespace Tests.Services
             Assert.That(biljka.Stanje, Is.EqualTo(StanjeBiljke.Ubrana));
 
             _biljkaRepo.Verify(x => x.Update(biljka), Times.Once);
-            _logger.Verify(x => x.Log(TipEvidencije.INFO, It.IsAny<string>()), Times.Once);
+            _logger.Verify(
+                x => x.EvidentirajDogadjaj(TipEvidencije.INFO, It.IsAny<string>()),
+                Times.Once
+            );
         }
 
         #endregion
-
-        [TearDown]
-        public void TearDown()
-        {
-            _biljkaRepo = null;
-            _logger = null;
-            _proizvodnjaServis = null;
-        }
     }
 }
