@@ -31,19 +31,18 @@ namespace Database.Repozitorijumi
             return bazaPodataka.Tabele.Biljke;
         }
 
-        public Biljka GetById(Guid id)
+        public Biljka? GetById(Guid id)
         {
             return bazaPodataka.Tabele.Biljke
                 .FirstOrDefault(b => b.Id == id);
         }
 
-        public void Update(Biljka biljka)
+        public bool Update(Biljka biljka)
         {
-            var postojeca = bazaPodataka.Tabele.Biljke
-                .FirstOrDefault(b => b.Id == biljka.Id);
+            var postojeca = bazaPodataka.Tabele.Biljke.FirstOrDefault(b => b.Id == biljka.Id);
 
             if (postojeca == null)
-                return;
+                return false;
 
             postojeca.OpstiNaziv = biljka.OpstiNaziv;
             postojeca.LatinskiNaziv = biljka.LatinskiNaziv;
@@ -52,10 +51,19 @@ namespace Database.Repozitorijumi
             postojeca.Stanje = biljka.Stanje;
 
             bazaPodataka.SacuvajPromene();
+            return true;
         }
-        public void Sacuvaj()
+        public bool Sacuvaj()
         {
-            bazaPodataka.SacuvajPromene();
+            try
+            {
+                bazaPodataka.SacuvajPromene();
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
 
     }

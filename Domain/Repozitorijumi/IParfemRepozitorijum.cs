@@ -12,7 +12,7 @@ namespace Domain.Repozitorijumi
     {
         public Parfem DodajParfem(Parfem parfem);
         List<Parfem> SviParfemi();
-        void Sacuvaj();
+        bool Sacuvaj();
         Parfem? GetByNazivITip(string naziv, TipParfema tip);
         Parfem? GetById(Guid id);
         List<Parfem> GetDostupniParfemi();

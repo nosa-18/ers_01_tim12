@@ -11,10 +11,10 @@ namespace Domain.Repozitorijumi
     {
         public Biljka DodajBiljku(Biljka biljka);
         List<Biljka> GetAll();
-        Biljka GetById(Guid id);
-        void Update(Biljka biljka);
+        Biljka? GetById(Guid id);
+        bool Update(Biljka biljka);
 
-        void Sacuvaj();
+        bool Sacuvaj();
 
     }
 }

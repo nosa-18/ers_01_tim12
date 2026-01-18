@@ -37,9 +37,17 @@ namespace Database.Repozitorijumi
         {
             return bazaPodataka.Tabele.Parfemi;
         }
-        public void Sacuvaj()
+        public bool Sacuvaj()
         {
-            bazaPodataka.SacuvajPromene();
+            try
+            {
+                bazaPodataka.SacuvajPromene();
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         public Parfem? GetByNazivITip(string naziv, TipParfema tip)
