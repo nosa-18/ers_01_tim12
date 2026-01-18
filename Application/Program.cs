@@ -110,7 +110,7 @@ namespace Loger_Bloger
             var preradaMeni = new PreradaMeni(preradaServis, biljkaRepozitorijum);
             var pakovanjeMeni = new PakovanjeMeni(pakovanjeServis);
             var prodajaMeni = new ProdajaMeni(katalogParfemaServis, prodajaServis);
-            var fiskalniRacuniMeni = new FiskalniRacuniMeni(prodajaServis);
+            var fiskalniRacuniMeni = new FiskalniRacuniMeni(prodajaServis,parfemRepozitorijum);
 
 
             var meni = new OpcijeMeni(prijavljen,prodajaMeni, proizvodnjaMeni,preradaMeni,pakovanjeMeni,fiskalniRacuniMeni);

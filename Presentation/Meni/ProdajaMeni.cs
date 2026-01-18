@@ -161,9 +161,10 @@ namespace Presentation.Meni
             foreach (var s in racun.Stavke)
             {
                 Console.WriteLine(
-                    $"- {s.ParfemId} x{s.Kolicina} = {s.CenaPoKomadu * s.Kolicina}"
+                    $"- {parfem.Naziv} x{s.Kolicina} = {s.CenaPoKomadu * s.Kolicina}"
                 );
             }
+
 
             Pauza();
         }
