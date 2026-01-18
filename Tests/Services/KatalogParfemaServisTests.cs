@@ -2,6 +2,7 @@
 using Domain.Repozitorijumi;
 using Moq;
 using NUnit.Framework;
+using NUnit.Framework.Internal;
 using Services.KatalogParfemaServisi;
 using System;
 using System.Collections.Generic;
@@ -14,7 +15,7 @@ namespace Tests.Services
     {
         private Mock<IParfemRepozitorijum> _parfemRepo;
         private KatalogParfemaServis _katalogServis;
-
+        
         [SetUp]
         public void Setup()
         {

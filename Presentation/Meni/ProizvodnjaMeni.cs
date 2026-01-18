@@ -94,42 +94,37 @@ namespace Presentation.Meni
                 return;
             }
 
-            foreach (var b in biljke)
+            for (int i = 0; i < biljke.Count; i++)
             {
-                Console.WriteLine($"{b.Id} - {b.OpstiNaziv} ({b.JacinaAromaticnihUlja})");
+                Console.WriteLine($"{i + 1}. {biljke[i].OpstiNaziv} ({biljke[i].JacinaAromaticnihUlja}%)");
             }
 
-            Console.Write("Unesite ID biljke: ");
-            string unosId = Console.ReadLine() ?? "";
+            Console.Write("Izaberite redni broj biljke: ");
+            string unosRb = Console.ReadLine() ?? "";
 
-            if (!Guid.TryParse(unosId.Trim(), out Guid id))
+            if (!int.TryParse(unosRb.Trim(), out int rb) || rb < 1 || rb > biljke.Count)
             {
-                Console.WriteLine("Neispravan format ID-a (GUID).");
+                Console.WriteLine("Neispravan redni broj.");
                 Console.WriteLine("Enter za nastavak...");
                 Console.ReadLine();
                 return;
             }
 
-            if (!biljke.Any(b => b.Id == id))
-            {
-                Console.WriteLine("Ne postoji biljka sa tim ID-om.");
-                Console.WriteLine("Enter za nastavak...");
-                Console.ReadLine();
-                return;
-            }
+            var izabranaBiljka = biljke[rb - 1];
 
             Console.Write("Unesite procenat promjene (npr. 10 ili -15): ");
             string unosProc = Console.ReadLine() ?? "";
 
             if (!double.TryParse(unosProc.Trim(), out double procenat))
             {
-                Console.WriteLine("Neispravan unos procenta. Unesi broj (npr. 10 ili -15).");
+                Console.WriteLine("Neispravan unos procenta.");
                 Console.WriteLine("Enter za nastavak...");
                 Console.ReadLine();
                 return;
             }
 
-            bool uspjeh = _proizvodnjaServis.PromijeniJacinuAromaticnihUlja(id, procenat);
+            bool uspjeh = _proizvodnjaServis
+                .PromijeniJacinuAromaticnihUlja(izabranaBiljka.Id, procenat);
 
             if (uspjeh)
                 Console.WriteLine("Jačina uspješno promijenjena.");
