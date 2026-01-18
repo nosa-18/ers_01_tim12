@@ -35,7 +35,8 @@ namespace Tests.Services.AutenftikacioniServisi
 
             _korisniciRepo
                 .Setup(x => x.PronadjiKorisnikaPoKorisnickomImenu("maja"))
-                .Returns(new Korisnik()); // ne postoji
+                .Returns((Korisnik)null); 
+
 
             _korisniciRepo
                 .Setup(x => x.DodajKorisnika(novi))
