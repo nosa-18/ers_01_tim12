@@ -53,6 +53,14 @@ namespace Database.Repozitorijumi
             return SviParfemi().FirstOrDefault(p => p.Id == id);
         }
 
+        public List<Parfem> GetDostupniParfemi()
+        {
+            return SviParfemi()
+                .Where(p => p.KolicinaNaStanju > 0)
+                .ToList();
+        }
+
+
 
 
     }

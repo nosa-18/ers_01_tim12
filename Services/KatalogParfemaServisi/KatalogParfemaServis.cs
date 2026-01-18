@@ -27,10 +27,7 @@ namespace Services.KatalogParfemaServisi
         {
             try
             {
-                var dostupni = parfemRepozitorijum
-                    .SviParfemi()
-                    .Where(p => p.KolicinaNaStanju > 0)
-                    .ToList();
+                var dostupni = parfemRepozitorijum.GetDostupniParfemi();
 
                 loggerServis.EvidentirajDogadjaj(
                     TipEvidencije.INFO,

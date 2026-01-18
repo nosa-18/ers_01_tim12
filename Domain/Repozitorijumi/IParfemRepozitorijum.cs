@@ -15,6 +15,8 @@ namespace Domain.Repozitorijumi
         void Sacuvaj();
         Parfem? GetByNazivITip(string naziv, TipParfema tip);
         Parfem? GetById(Guid id);
+        List<Parfem> GetDostupniParfemi();
+
 
     }
 }
