@@ -12,6 +12,8 @@ namespace Services.PreradaServisi
         private readonly ILoggerServis _logger;
         private readonly IProizvodnjaServis _proizvodnjaServis;
 
+        private const double GRANICA_JACINE = 4.00;
+
         public PreradaServis(
             IBiljkaRepozitorijum biljkaRepo,
             IParfemRepozitorijum parfemRepo,
@@ -47,6 +49,53 @@ namespace Services.PreradaServisi
                     );
                     return new Parfem();
                 }
+
+                if (biljka.JacinaAromaticnihUlja > GRANICA_JACINE)
+                {
+                    double odstupanje = biljka.JacinaAromaticnihUlja - GRANICA_JACINE; 
+                    double procenatOdstupanja = odstupanje * 100.0;                    
+
+                    
+                    double faktor = procenatOdstupanja / 100.0;                        
+                    if (faktor < 0) faktor = 0;
+                    if (faktor > 1) faktor = 1;
+
+                    _logger.EvidentirajDogadjaj(
+                        TipEvidencije.WARNING,
+                        $"Prekoračena jačina ulja ({biljka.JacinaAromaticnihUlja:F2} > {GRANICA_JACINE:F2}). " +
+                        $"Pokrećem balansiranje (odstupanje ~ {procenatOdstupanja:F0}%)."
+                    );
+
+                    
+                    var novaBiljka = _proizvodnjaServis.ZasadiNovuBiljku(
+                        biljka.OpstiNaziv,
+                        biljka.LatinskiNaziv,
+                        biljka.ZemljaPorekla,
+                        true
+                    );
+
+                    
+                    if (!string.IsNullOrWhiteSpace(novaBiljka.OpstiNaziv))
+                    {
+                        
+                        double procenatPromene = (faktor - 1.0) * 100.0;
+
+                        _proizvodnjaServis.PromijeniJacinuAromaticnihUlja(novaBiljka.Id, procenatPromene);
+
+                        _logger.EvidentirajDogadjaj(
+                            TipEvidencije.INFO,
+                            $"Balansiranje: zasađena nova biljka ({novaBiljka.Id}) i promenjena jačina za {procenatPromene:F2}%."
+                        );
+                    }
+                    else
+                    {
+                        _logger.EvidentirajDogadjaj(
+                            TipEvidencije.ERROR,
+                            "Balansiranje nije uspelo jer sadnja nove biljke nije uspela."
+                        );
+                    }
+                }
+
 
                 string nazivParfema = $"Parfem od {biljka.OpstiNaziv}";
 
