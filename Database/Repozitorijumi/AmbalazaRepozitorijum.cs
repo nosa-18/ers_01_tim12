@@ -1,4 +1,5 @@
 ﻿using Domain.BazaPodataka;
+using Domain.Enumeracije;
 using Domain.Modeli;
 using Domain.Repozitorijumi;
 using System;
@@ -28,6 +29,12 @@ namespace Database.Repozitorijumi
         public List<Ambalaza> SveAmbalaze()
         {
             return bazaPodataka.Tabele.Ambalaze;
+        }
+
+        public Ambalaza? GetSpakovanaAmbalaza()
+        {
+            return bazaPodataka.Tabele.Ambalaze
+                .FirstOrDefault(a => a.Status == StatusAmbalaza.Spakovana);
         }
 
     }

@@ -1,4 +1,5 @@
-﻿using Domain.Modeli;
+﻿using Domain.Enumeracije;
+using Domain.Modeli;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,5 +13,8 @@ namespace Domain.Repozitorijumi
         public Parfem DodajParfem(Parfem parfem);
         List<Parfem> SviParfemi();
         void Sacuvaj();
+        Parfem? GetByNazivITip(string naziv, TipParfema tip);
+        Parfem? GetById(Guid id);
+
     }
 }

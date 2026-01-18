@@ -1,4 +1,5 @@
 ﻿using Domain.BazaPodataka;
+using Domain.Enumeracije;
 using Domain.Modeli;
 using Domain.Repozitorijumi;
 using System;
@@ -40,6 +41,19 @@ namespace Database.Repozitorijumi
         {
             bazaPodataka.SacuvajPromene();
         }
-        
+
+        public Parfem? GetByNazivITip(string naziv, TipParfema tip)
+        {
+            return SviParfemi()
+                .FirstOrDefault(p => p.Naziv == naziv && p.Tip == tip);
+        }
+
+        public Parfem? GetById(Guid id)
+        {
+            return SviParfemi().FirstOrDefault(p => p.Id == id);
+        }
+
+
+
     }
 }

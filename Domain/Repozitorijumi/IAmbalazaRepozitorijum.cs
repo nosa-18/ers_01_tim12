@@ -11,5 +11,7 @@ namespace Domain.Repozitorijumi
     {
         public Ambalaza DodajAmbalazu(Ambalaza ambalaza);
         List<Ambalaza> SveAmbalaze();
+        Ambalaza? GetSpakovanaAmbalaza();
+
     }
 }

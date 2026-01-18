@@ -26,9 +26,7 @@ namespace Services.PakovanjeServisi
 
         public Ambalaza PosaljiAmbalazuUSkladiste()
         {
-            var ambalaza = ambalazaRepo
-                .SveAmbalaze()
-                .FirstOrDefault(a => a.Status == StatusAmbalaza.Spakovana);
+            var ambalaza = ambalazaRepo.GetSpakovanaAmbalaza();
 
             if (ambalaza == null)
             {

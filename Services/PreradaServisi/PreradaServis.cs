@@ -50,13 +50,13 @@ namespace Services.PreradaServisi
 
                 string nazivParfema = $"Parfem od {biljka.OpstiNaziv}";
 
-                var parfem = _parfemRepo
-                    .SviParfemi()
-                    .FirstOrDefault(p => p.Naziv == nazivParfema && p.Tip == tip);
+                var parfem = _parfemRepo.GetByNazivITip(nazivParfema, tip);
 
                 if (parfem != null)
                 {
                     parfem.KolicinaNaStanju++;
+                    if (parfem.Cena <= 0)
+                        parfem.Cena = (tip == TipParfema.Parfem) ? 3500 : 2500;
                     _parfemRepo.Sacuvaj();
                 }
                 else
@@ -68,7 +68,8 @@ namespace Services.PreradaServisi
                         Tip = tip,
                         NetoKolicinaMl = 50,
                         RokTrajanja = DateTime.Now.AddYears(2),
-                        KolicinaNaStanju = 1
+                        KolicinaNaStanju = 1,
+                        Cena = (tip == TipParfema.Parfem) ? 3500 : 2500
                     };
 
                     _parfemRepo.DodajParfem(parfem);

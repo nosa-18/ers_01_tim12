@@ -90,8 +90,7 @@ namespace Presentation.Meni
                 return;
             }
 
-            var parfem = parfemRepo.SviParfemi()
-                .FirstOrDefault(p => p.Id == parfemId);
+            var parfem = parfemRepo.GetById(parfemId);
 
             if (parfem == null)
             {
@@ -115,12 +114,13 @@ namespace Presentation.Meni
                 nacinPlacanja
             );
 
-            if (racun.UkupanIznos <= 0)
+            if (racun.Stavke == null || racun.Stavke.Count == 0)
             {
                 Console.WriteLine("Greška prilikom kreiranja fiskalnog računa.");
                 Pauza();
                 return;
             }
+
 
             Console.WriteLine("Prodaja uspešno izvršena.");
             Console.WriteLine("=== FISKALNI RAČUN ===");

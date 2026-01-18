@@ -30,9 +30,7 @@ namespace Services.ProdajaServisi
         {
             try
             {
-                var parfem = _parfemRepo
-                    .SviParfemi()
-                    .FirstOrDefault(p => p.Id == parfemId);
+                var parfem = _parfemRepo.GetById(parfemId);
 
                 if (parfem == null)
                 {
