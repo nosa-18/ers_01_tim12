@@ -10,11 +10,11 @@ namespace Services.KatalogParfemaServisi
         private readonly IParfemRepozitorijum parfemRepozitorijum;
         private readonly ILoggerServis loggerServis;
 
-        public KatalogParfemaServis()
+        /*public KatalogParfemaServis()
         {
             parfemRepozitorijum = null;
             loggerServis = null;
-        }
+        }*/
         public KatalogParfemaServis(
             IParfemRepozitorijum parfemRepozitorijum,
             ILoggerServis loggerServis)

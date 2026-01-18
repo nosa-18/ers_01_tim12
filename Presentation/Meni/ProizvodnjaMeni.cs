@@ -151,35 +151,37 @@ namespace Presentation.Meni
                 Console.ReadLine();
                 return;
             }
-            foreach (var b in biljke)
+            for (int i = 0; i < biljke.Count; i++)
             {
-                Console.WriteLine($"{b.Id} - {b.OpstiNaziv}");
+                Console.WriteLine($"{i + 1}) {biljke[i].OpstiNaziv}");
             }
-            Console.Write("Unesite ID biljke za berbu: ");
-            string unosId = Console.ReadLine() ?? "";
 
-            if (!Guid.TryParse(unosId.Trim(), out Guid id))
+            Console.WriteLine("0) Nazad");
+            Console.Write("Unesite redni broj biljke za berbu: ");
+
+            string unos = Console.ReadLine() ?? "";
+
+            if (!int.TryParse(unos, out int izbor))
             {
-                Console.WriteLine("Neispravan format ID-a (GUID).");
-                Console.WriteLine("Enter za nastavak...");
+                Console.WriteLine("Neispravan unos.");
                 Console.ReadLine();
                 return;
             }
 
-            if (!biljke.Any(b => b.Id == id))
+            if (izbor == 0)
+                return;
+
+            if (izbor < 1 || izbor > biljke.Count)
             {
-                Console.WriteLine("Ne postoji posađena biljka sa tim ID-om.");
-                Console.WriteLine("Enter za nastavak...");
+                Console.WriteLine("Neispravan izbor.");
                 Console.ReadLine();
                 return;
             }
+            Guid biljkaId = biljke[izbor - 1].Id;
 
+            bool uspeh = _proizvodnjaServis.UberiBiljku(biljkaId);
 
-            bool uspeh = _proizvodnjaServis.UberiBiljku(id);
-
-            Console.WriteLine(uspeh
-                ? "Biljka je uspešno ubrana."
-                : "Greška: biljka ne postoji ili nije u stanju za berbu.");
+            Console.WriteLine(uspeh ? "Biljka je uspešno ubrana." : "Greška: biljka ne postoji ili nije u stanju za berbu.");
 
             Console.ReadLine();
 

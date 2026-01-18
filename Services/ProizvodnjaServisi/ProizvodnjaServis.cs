@@ -42,7 +42,7 @@ namespace Services.ProizvodnjaServisi
                 };
 
                 _biljkaRepo.DodajBiljku(biljka);
-
+                _biljkaRepo.Sacuvaj();
                 _logger.EvidentirajDogadjaj(
                     TipEvidencije.INFO,
                     $"Zasađena nova biljka: {biljka.OpstiNaziv}"

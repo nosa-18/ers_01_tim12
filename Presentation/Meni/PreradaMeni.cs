@@ -21,10 +21,7 @@ namespace Presentation.Meni
             Console.Clear();
             Console.WriteLine("===== PRERADA BILJAKA U PARFEME =====");
 
-            var ubranaBiljke = _biljkaRepo
-                .GetAll()
-                .Where(b => b.Stanje == StanjeBiljke.Ubrana)
-                .ToList();
+            var ubranaBiljke = _biljkaRepo.GetAll().Where(b => b.Stanje == StanjeBiljke.Ubrana).ToList();
 
             if (!ubranaBiljke.Any())
             {
@@ -34,40 +31,33 @@ namespace Presentation.Meni
             }
 
             Console.WriteLine("Dostupne biljke:");
-            foreach (var b in ubranaBiljke)
+            for (int i = 0; i < ubranaBiljke.Count; i++)
             {
-                Console.WriteLine($"{b.Id} - {b.OpstiNaziv}");
+                Console.WriteLine($"{i + 1}) {ubranaBiljke[i].OpstiNaziv}");
             }
 
-            Console.Write("\nUnesite ID biljke: ");
-            string unosId = Console.ReadLine() ?? "";
+            Console.Write("\nIzaberite broj biljke: ");
+            string unos = Console.ReadLine() ?? "";
 
-            if (!Guid.TryParse(unosId.Trim(), out Guid biljkaId))
+            if (!int.TryParse(unos, out int izbor) ||
+                izbor < 1 || izbor > ubranaBiljke.Count)
             {
-                Console.WriteLine("Neispravan format ID-a.");
+                Console.WriteLine("Neispravan izbor.");
                 Pauza();
                 return;
             }
 
-            if (!ubranaBiljke.Any(b => b.Id == biljkaId))
-            {
-                Console.WriteLine("Ne postoji ubrana biljka sa tim ID-om.");
-                Pauza();
-                return;
-            }
+            var izabranaBiljka = ubranaBiljke[izbor - 1];
 
-            Console.WriteLine("Izaberite tip parfema:");
+            Console.WriteLine("\nIzaberite tip parfema:");
             Console.WriteLine("1) Parfem");
             Console.WriteLine("2) Kolonjska voda");
             Console.Write("Izbor: ");
 
-            string izbor = Console.ReadLine() ?? "";
-            TipParfema tip = izbor == "2"
-                ? TipParfema.KolonjskaVoda
-                : TipParfema.Parfem;
+            string izborTipa = Console.ReadLine() ?? "";
+            TipParfema tip = izborTipa == "2" ? TipParfema.KolonjskaVoda : TipParfema.Parfem;
 
-            var parfem = _preradaServis.PreradiBiljkuUParfem(biljkaId, tip);
-
+            var parfem = _preradaServis.PreradiBiljkuUParfem(izabranaBiljka.Id, tip);
             if (parfem.Id == Guid.Empty)
             {
                 Console.WriteLine("Prerada nije uspela.");

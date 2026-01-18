@@ -14,5 +14,7 @@ namespace Domain.Repozitorijumi
         Biljka GetById(Guid id);
         void Update(Biljka biljka);
 
+        void Sacuvaj();
+
     }
 }

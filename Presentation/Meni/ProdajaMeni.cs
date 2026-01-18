@@ -2,23 +2,21 @@
 using Domain.Modeli;
 using Domain.Repozitorijumi;
 using Domain.Servisi;
+using Services.ProdajaServisi;
 
 namespace Presentation.Meni
 {
     public class ProdajaMeni
     {
-        private readonly IProdajaServis prodajaServis;
-        private readonly KatalogParfemaMeni katalogParfemaMeni;
-        private readonly IParfemRepozitorijum parfemRepo;
+        private readonly IKatalogParfemaServis _katalogServis;
+        private readonly IProdajaServis _prodajaServis;
 
         public ProdajaMeni(
-            IProdajaServis prodajaServis,
-            KatalogParfemaMeni katalogParfemaMeni,
-            IParfemRepozitorijum parfemRepo)
+            IKatalogParfemaServis katalogServis,
+            IProdajaServis prodajaServis)
         {
-            this.prodajaServis = prodajaServis;
-            this.katalogParfemaMeni = katalogParfemaMeni;
-            this.parfemRepo = parfemRepo;
+            _katalogServis = katalogServis;
+            _prodajaServis = prodajaServis;
         }
 
         public void PrikaziMeni()
@@ -39,7 +37,7 @@ namespace Presentation.Meni
                 switch (izbor)
                 {
                     case "1":
-                        katalogParfemaMeni.PrikaziKatalog();
+                        PrikaziKatalog();
                         break;
 
                     case "2":
@@ -57,18 +55,62 @@ namespace Presentation.Meni
                 }
             }
         }
-
-        private void Prodaja()
+        private void PrikaziKatalog()
         {
-            Console.Write("Unesi ID parfema: ");
-            string unosId = Console.ReadLine() ?? "";
+            Console.Clear();
+            Console.WriteLine("=== KATALOG PARFEMA ===\n");
 
-            if (!Guid.TryParse(unosId, out Guid parfemId))
+            var parfemi = _katalogServis.PrikaziKatalog();
+
+            if (!parfemi.Any())
             {
-                Console.WriteLine("Neispravan format ID-a.");
+                Console.WriteLine("Nema parfema na stanju.");
                 Pauza();
                 return;
             }
+
+            for (int i = 0; i < parfemi.Count; i++)
+            {
+                var p = parfemi[i];
+                Console.WriteLine(
+                    $"{i + 1}) {p.Naziv} | {p.Tip} | Na stanju: {p.KolicinaNaStanju}"
+                );
+            }
+
+            Pauza();
+        }
+        private void Prodaja()
+        {
+           
+            Console.Clear();
+            Console.WriteLine("=== PRODAJA PARFEMA ===\n");
+
+            var parfemi = _katalogServis.PrikaziKatalog();
+
+            if (!parfemi.Any())
+            {
+                Console.WriteLine("Nema parfema za prodaju.");
+                Pauza();
+                return;
+            }
+
+            for (int i = 0; i < parfemi.Count; i++)
+            {
+                Console.WriteLine(
+                    $"{i + 1}) {parfemi[i].Naziv} | Na stanju: {parfemi[i].KolicinaNaStanju}"
+                );
+            }
+
+            Console.Write("\nIzaberite parfem (redni broj): ");
+            if (!int.TryParse(Console.ReadLine(), out int rb) ||
+                rb < 1 || rb > parfemi.Count)
+            {
+                Console.WriteLine("Neispravan izbor.");
+                Pauza();
+                return;
+            }
+
+            var parfem = parfemi[rb - 1]; 
 
             Console.Write("Unesite količinu: ");
             if (!int.TryParse(Console.ReadLine(), out int kolicina) || kolicina <= 0)
@@ -77,27 +119,14 @@ namespace Presentation.Meni
                 Pauza();
                 return;
             }
-
             var tipProdaje = IzaberiTipProdaje();
             var nacinPlacanja = IzaberiNacinPlacanja();
 
-            bool uspesno = prodajaServis.ProdajParfem(parfemId, kolicina);
+            bool uspeh = _prodajaServis.ProdajParfem(parfem.Id, kolicina);
 
-            if (!uspesno)
-            {
-                Console.WriteLine("Prodaja nije uspela.");
-                Pauza();
-                return;
-            }
-
-            var parfem = parfemRepo.GetById(parfemId);
-
-            if (parfem == null)
-            {
-                Console.WriteLine("Parfem ne postoji.");
-                Pauza();
-                return;
-            }
+            Console.WriteLine(
+                uspeh ? "Prodaja uspešna." : "Prodaja nije uspela."
+            );
 
             var stavke = new List<StavkaRacuna>
             {
@@ -108,7 +137,7 @@ namespace Presentation.Meni
                 )
             };
 
-            var racun = prodajaServis.KreirajFiskalniRacun(
+            var racun = _prodajaServis.KreirajFiskalniRacun(
                 stavke,
                 tipProdaje,
                 nacinPlacanja

@@ -53,5 +53,10 @@ namespace Database.Repozitorijumi
 
             bazaPodataka.SacuvajPromene();
         }
+        public void Sacuvaj()
+        {
+            bazaPodataka.SacuvajPromene();
+        }
+
     }
 }
