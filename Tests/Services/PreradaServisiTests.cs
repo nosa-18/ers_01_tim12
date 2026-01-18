@@ -89,7 +89,9 @@ namespace Tests.Services
             };
 
             _biljkaRepo.Setup(x => x.GetById(biljka.Id)).Returns(biljka);
-            _parfemRepo.Setup(x => x.SviParfemi()).Returns(new List<Parfem> { parfem });
+            _parfemRepo.Setup(x =>
+                x.GetByNazivITip("Parfem od Lavanda", TipParfema.Parfem))
+                .Returns(parfem);
 
             var rezultat = _preradaServis.PreradiBiljkuUParfem(biljka.Id, TipParfema.Parfem);
 
@@ -111,7 +113,9 @@ namespace Tests.Services
             };
 
             _biljkaRepo.Setup(x => x.GetById(biljka.Id)).Returns(biljka);
-            _parfemRepo.Setup(x => x.SviParfemi()).Returns(new List<Parfem>());
+            _parfemRepo.Setup(x =>
+                x.GetByNazivITip("Parfem od Ruzmarin", TipParfema.KolonjskaVoda))
+                .Returns((Parfem)null);
 
             var rezultat = _preradaServis.PreradiBiljkuUParfem(biljka.Id, TipParfema.KolonjskaVoda);
 
@@ -135,7 +139,9 @@ namespace Tests.Services
             };
 
             _biljkaRepo.Setup(x => x.GetById(biljka.Id)).Returns(biljka);
-            _parfemRepo.Setup(x => x.SviParfemi()).Returns(new List<Parfem>());
+            _parfemRepo.Setup(x =>
+                x.GetByNazivITip("Parfem od Nana", TipParfema.Parfem))
+                .Returns((Parfem)null);
 
             _preradaServis.PreradiBiljkuUParfem(biljka.Id, TipParfema.Parfem);
 

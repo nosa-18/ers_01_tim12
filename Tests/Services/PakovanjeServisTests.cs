@@ -92,8 +92,8 @@ namespace Tests.Services
                 Status = StatusAmbalaza.Spakovana
             };
 
-            _ambalazaRepo.Setup(x => x.SveAmbalaze())
-                .Returns(new List<Ambalaza> { ambalaza });
+            _ambalazaRepo.Setup(x => x.GetSpakovanaAmbalaza())
+                .Returns(ambalaza);
 
             var rezultat = _pakovanjeServis.PosaljiAmbalazuUSkladiste();
 

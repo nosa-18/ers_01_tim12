@@ -9,7 +9,7 @@ using Services.AutenftikacioniServisi;
 namespace Tests.Services.AutenftikacioniServisi
 {
     [TestFixture]
-    public class AutentifikacioniServisTests
+    public class AutentifikacioniServisRegistracijaTests
     {
         private Mock<IKorisniciRepozitorijum> _korisniciRepo;
         private Mock<ILoggerServis> _logger;
@@ -27,121 +27,79 @@ namespace Tests.Services.AutenftikacioniServisi
             );
         }
 
-        // ===================== PRIJAVA =====================
-
         [Test]
-        [TestCase("ana", "123")]
-        [TestCase("marko", "pass")]
-        public void Prijava_IspravniPodaci_VracaTrueIKorisnika(string korisnickoIme, string lozinka)
+        public void Registracija_IspravniPodaci_VracaTrueIKorisnika()
         {
             // Arrange
-            var korisnik = new Korisnik(korisnickoIme, lozinka, "Test User", TipKorisnika.Prodavac);
+            var novi = new Korisnik("maja", "123", "Maja Majic", TipKorisnika.Prodavac);
 
             _korisniciRepo
-                .Setup(x => x.PronadjiKorisnikaPoKorisnickomImenu(korisnickoIme))
-                .Returns(korisnik);
+                .Setup(x => x.PronadjiKorisnikaPoKorisnickomImenu("maja"))
+                .Returns(new Korisnik()); // ne postoji
+
+            _korisniciRepo
+                .Setup(x => x.DodajKorisnika(novi))
+                .Returns(novi);
 
             // Act
-            var (uspesno, prijavljen) = _servis.Prijava(korisnickoIme, lozinka);
+            var (uspeh, korisnik) = _servis.Registracija(novi);
 
             // Assert
-            Assert.That(uspesno, Is.True);
-            Assert.That(prijavljen, Is.Not.Null);
-            Assert.That(prijavljen.KorisnickoIme, Is.EqualTo(korisnickoIme));
+            Assert.That(uspeh, Is.True);
+            Assert.That(korisnik.KorisnickoIme, Is.EqualTo("maja"));
 
-            _logger.Verify(
-                x => x.Log(
-                    TipEvidencije.INFO,
-                    It.IsAny<string>()
-                ),
+            _korisniciRepo.Verify(
+                x => x.DodajKorisnika(novi),
                 Times.Once
             );
         }
 
         [Test]
-        [TestCase("ana", "pogresna")]
-        [TestCase("marko", "123")]
-        public void Prijava_PogresnaLozinka_VracaFalseIPraznogKorisnika(string korisnickoIme, string pogresnaLozinka)
+        public void Registracija_PostojiKorisnik_VracaFalse()
         {
             // Arrange
-            var korisnik = new Korisnik(korisnickoIme, "ispravna", "Test", TipKorisnika.Prodavac);
+            var novi = new Korisnik("admin", "123", "Admin Adminic", TipKorisnika.MenadzerProdaje);
 
             _korisniciRepo
-                .Setup(x => x.PronadjiKorisnikaPoKorisnickomImenu(korisnickoIme))
-                .Returns(korisnik);
+                .Setup(x => x.PronadjiKorisnikaPoKorisnickomImenu("admin"))
+                .Returns(novi); // već postoji
 
             // Act
-            var (uspesno, rezultat) = _servis.Prijava(korisnickoIme, pogresnaLozinka);
+            var (uspeh, korisnik) = _servis.Registracija(novi);
 
             // Assert
-            Assert.That(uspesno, Is.False);
-            Assert.That(rezultat.KorisnickoIme, Is.Empty);
-
-            _logger.Verify(
-                x => x.Log(
-                    TipEvidencije.WARNING,
-                    It.IsAny<string>()
-                ),
-                Times.Once
-            );
-        }
-
-        [Test]
-        [TestCase("neko", "123")]
-        [TestCase("test", "pass")]
-        public void Prijava_NepostojeciKorisnik_VracaFalseIPraznogKorisnika(string korisnickoIme, string lozinka)
-        {
-            // Arrange
-            _korisniciRepo
-                .Setup(x => x.PronadjiKorisnikaPoKorisnickomImenu(korisnickoIme))
-                .Returns(new Korisnik());
-
-            // Act
-            var (uspesno, korisnik) = _servis.Prijava(korisnickoIme, lozinka);
-
-            // Assert
-            Assert.That(uspesno, Is.False);
+            Assert.That(uspeh, Is.False);
             Assert.That(korisnik.KorisnickoIme, Is.Empty);
 
-            _logger.Verify(
-                x => x.Log(
-                    TipEvidencije.WARNING,
-                    It.IsAny<string>()
-                ),
-                Times.Once
+            _korisniciRepo.Verify(
+                x => x.DodajKorisnika(It.IsAny<Korisnik>()),
+                Times.Never
             );
         }
 
         [Test]
-        public void Prijava_PrazniPodaci_VracaFalseIPraznogKorisnika()
+        public void Registracija_NevalidniPodaci_VracaFalse()
         {
             // Arrange
-            _korisniciRepo
-                .Setup(x => x.PronadjiKorisnikaPoKorisnickomImenu(""))
-                .Returns(new Korisnik());
+            var nevalidan = new Korisnik("", "", "", TipKorisnika.Prodavac);
 
             // Act
-            var (uspesno, korisnik) = _servis.Prijava("", "");
+            var (uspeh, korisnik) = _servis.Registracija(nevalidan);
 
             // Assert
-            Assert.That(uspesno, Is.False);
+            Assert.That(uspeh, Is.False);
             Assert.That(korisnik.KorisnickoIme, Is.Empty);
-
-            _logger.Verify(
-                x => x.Log(
-                    TipEvidencije.WARNING,
-                    It.IsAny<string>()
-                ),
-                Times.Once
-            );
         }
 
-        [TearDown]
-        public void TearDown()
+        [Test]
+        public void Registracija_NullKorisnik_VracaFalse()
         {
-            _korisniciRepo = null;
-            _logger = null;
-            _servis = null;
+            // Act
+            var (uspeh, korisnik) = _servis.Registracija(null);
+
+            // Assert
+            Assert.That(uspeh, Is.False);
+            Assert.That(korisnik.KorisnickoIme, Is.Empty);
         }
     }
 }

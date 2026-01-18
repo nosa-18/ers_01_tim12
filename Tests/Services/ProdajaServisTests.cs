@@ -113,7 +113,8 @@ namespace Tests.Services
                 KolicinaNaStanju = 10
             };
 
-            _parfemRepo.Setup(x => x.SviParfemi()).Returns(new List<Parfem> { parfem });
+            _parfemRepo.Setup(x => x.GetById(parfem.Id))
+                       .Returns(parfem);
 
             var rezultat = _prodajaServis.ProdajParfem(parfem.Id, 3);
 

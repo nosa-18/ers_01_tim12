@@ -9,7 +9,7 @@ namespace Domain.Modeli
 {
     public class Parfem
     {
-        public Guid Id { get; set; } = Guid.NewGuid();
+        public Guid Id { get; set; } = Guid.Empty;
         public string Naziv { get; set; } = string.Empty;
         public TipParfema Tip { get; set; }
         public int NetoKolicinaMl { get; set; }

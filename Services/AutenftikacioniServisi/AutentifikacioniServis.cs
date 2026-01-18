@@ -32,7 +32,7 @@ namespace Services.AutenftikacioniServisi
 
             var korisnik = korisniciRepo.PronadjiKorisnikaPoKorisnickomImenu(korisnickoIme);
 
-            if (korisnik == null)
+            if (korisnik.KorisnickoIme == string.Empty)
             {
                 _logger.Log(
                     TipEvidencije.ERROR,
@@ -72,8 +72,9 @@ namespace Services.AutenftikacioniServisi
             var postojeci =
         korisniciRepo.PronadjiKorisnikaPoKorisnickomImenu(noviKorisnik.KorisnickoIme);
 
-            if (postojeci != null)
+            if (postojeci.KorisnickoIme != string.Empty)
                 return (false, new Korisnik());
+
 
             var dodat = korisniciRepo.DodajKorisnika(noviKorisnik);
             return (true, dodat);

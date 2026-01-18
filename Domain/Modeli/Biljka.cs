@@ -9,8 +9,7 @@ namespace Domain.Modeli
 {
     public class Biljka
     {
-        public Guid Id { get; set; } = Guid.NewGuid();
-
+        public Guid Id { get; set; } = Guid.Empty;
         public string OpstiNaziv { get; set; } = string.Empty;
         public double JacinaAromaticnihUlja { get; set; } 
         public string LatinskiNaziv { get; set; } = string.Empty;

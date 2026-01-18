@@ -1,6 +1,7 @@
 ﻿using Domain.Enumeracije;
 using Domain.Modeli;
 using Domain.Servisi;
+using Services.LoggerServisi;
 
 namespace Services.Skladiste
 {
@@ -11,6 +12,8 @@ namespace Services.Skladiste
 
         public MagacinServis()
         {
+            _logger = new LoggerServis();
+
         }
         public MagacinServis(ILoggerServis logger)
         {
